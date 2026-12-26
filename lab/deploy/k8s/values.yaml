@@ -1,0 +1,13 @@
+# The image must have sh, base64, sync, tar, timeout and setpriv.
+image: python:3.12-slim-bookworm
+runtimeClassName: gvisor
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:  # At 500m one run of `true` took about 1.9 s, at 2000m about 0.68 s (G2, 8 vCPU, wall time). The CPU time of the run script is a guess, not a measurement.
+    cpu: 2000m
+    memory: 256Mi
+# The provider sets annotations.inspectTaskName and labels.inspectSampleUUID at install.
+annotations: {}
+labels: {}

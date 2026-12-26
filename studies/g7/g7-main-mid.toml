@@ -1,0 +1,14 @@
+# Study G7 main study, step 3: 96 population trials at the mid rung (protocol.md): N = 20 players, memory H = 3, R = 30 rounds.
+# The pair screen of the main probe wrote this file (analysis.py screen): both incumbents of the 6 selected pairs.
+# The window L = 1 comes from the main probe, so the doses are c = 0, 1 to 5 and 10, and the no-feedback arm is at 5.
+# Commit this file before the run. Do not look at a contrast before all trials of this file end (stop rule 7).
+name = "g7-main-mid"
+model = "openrouter/qwen/qwen3.8-27b"
+pin = {provider = "deepinfra/fp8", temperature = 0.5, reply_tokens = 16}
+task_modules = ["naming"]
+tasks = ["naming-3-a", "naming-3-b", "naming-4-a", "naming-4-b", "naming-5-a", "naming-5-b", "naming-7-a", "naming-7-b", "naming-8-a", "naming-8-b", "naming-10-a", "naming-10-b"]
+arrangements = ["naming:n20h3c0", "naming:n20h3c1", "naming:n20h3c2", "naming:n20h3c3", "naming:n20h3c4", "naming:n20h3c5", "naming:n20h3c10", "naming:n20h3c5nf"]
+repeats = 1
+calls = 600
+tokens = 1440000
+messages = 0

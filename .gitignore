@@ -1,0 +1,11 @@
+.work/
+.venv/
+__pycache__/
+*.pyc
+logs/
+results/
+*.env
+.worktrees/
+.DS_Store
+.mypy_cache/
+.ruff_cache/

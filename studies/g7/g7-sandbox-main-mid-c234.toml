@@ -1,0 +1,11 @@
+# Study G7-SB (sandbox.md, "The gates"): the fallback on k8s-gvisor when the full file does not fit the time stop. The 36 trials of
+# g7-sandbox-main-mid.toml at the transition doses c = 2, 3 and 4, with no other change. No model call.
+name = "g7-sandbox"
+model = "stub"
+task_modules = ["naming"]
+tasks = ["naming-3-a", "naming-3-b", "naming-4-a", "naming-4-b", "naming-5-a", "naming-5-b", "naming-7-a", "naming-7-b", "naming-8-a", "naming-8-b", "naming-10-a", "naming-10-b"]
+arrangements = ["naming:n20h3c2sb", "naming:n20h3c3sb", "naming:n20h3c4sb"]
+repeats = 1
+calls = 600
+tokens = 1440000
+messages = 0

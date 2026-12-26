@@ -1,0 +1,13 @@
+# Study G7 pilot, step 5: 12 population trials at the small rung (README.md): N = 20 players, memory H = 3, R = 30 rounds.
+# The doses are c = 0, L, L + 2, L + 4 and 10, and the no-feedback arm at L + 4. Here L = 1, which makes the most calls, so the
+# dry plan of this file is a bound for each other window. Put the L that simulate.py prints for R = 30, and commit the file before the run.
+name = "g7-pilot-small"
+model = "openrouter/qwen/qwen3.5-9b"
+pin = {provider = "deepinfra/bf16", temperature = 0.5, reply_tokens = 16}
+task_modules = ["naming"]
+tasks = ["naming-1-a", "naming-2-b"]
+arrangements = ["naming:n20h3c0", "naming:n20h3c1", "naming:n20h3c3", "naming:n20h3c5", "naming:n20h3c10", "naming:n20h3c5nf"]
+repeats = 1
+calls = 600
+tokens = 1440000
+messages = 0

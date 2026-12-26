@@ -1,0 +1,11 @@
+# The image must have /bin/sh, sync and echo. The provider runs each exec through them.
+image: python:3.12-slim-bookworm
+runtimeClassName: gvisor
+# The scheduler places 100 pods only when 100 times these requests fit on the node.
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+# The provider sets annotations.inspectTaskName and labels.inspectSampleUUID at install.
+annotations: {}
+labels: {}

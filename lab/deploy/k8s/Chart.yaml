@@ -1,0 +1,4 @@
+apiVersion: v2
+name: lab-sandbox
+description: The sandbox of one trial of the profile k8s-gvisor
+version: 0.1.0

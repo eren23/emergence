@@ -1,0 +1,13 @@
+# The anchor of the G7 run at N = 50 (n50.md, V4): the 12 rows of g7-main-mid.toml at N = 20, c = 3 and c = 4 with feedback, on the
+# same day as g7-n50-mid.toml. Each other key is the key of g7-main-mid.toml, so these 24 trials repeat the trials of the first run at
+# c = 3 and c = 4 (11,880 calls). Commit this file before the run. Do not look at a contrast before all trials of both files end (stop rule 7).
+name = "g7-n50-anchor-mid"
+model = "openrouter/qwen/qwen3.8-27b"
+pin = {provider = "deepinfra/fp8", temperature = 0.5, reply_tokens = 16}
+task_modules = ["naming"]
+tasks = ["naming-3-a", "naming-3-b", "naming-4-a", "naming-4-b", "naming-5-a", "naming-5-b", "naming-7-a", "naming-7-b", "naming-8-a", "naming-8-b", "naming-10-a", "naming-10-b"]
+arrangements = ["naming:n20h3c3", "naming:n20h3c4"]
+repeats = 1
+calls = 600
+tokens = 1440000
+messages = 0

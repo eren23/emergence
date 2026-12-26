@@ -1,0 +1,14 @@
+# Study G7 at N = 200 (n200.md), the pre-check before the anchor: 4 calls with the model and the pin of g7-n200-mid.toml. The probe of
+# H = 1 shows each of the 4 memory states of 1 game one time. The calls check rule 0 with the list price of each call before the
+# anchor (as g7-precheck-m2.toml of model2.md). The run script (g7n2-go.sh) runs them in a folder of their own. They are not data of
+# the study, and their cost counts in the spend of the run.
+name = "g7-n200-precheck-mid"
+model = "openrouter/qwen/qwen3.8-27b"
+pin = {provider = "deepinfra/fp8", temperature = 0.5, reply_tokens = 16}
+task_modules = ["naming"]
+tasks = ["naming-3-a"]
+arrangements = ["naming:probe1"]
+repeats = 1
+calls = 4
+tokens = 9600
+messages = 0

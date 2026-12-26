@@ -1,0 +1,15 @@
+# The yoked arm of G7 (yoke.md): the 12 rows of g7-main-mid.toml at c = 2 to 5 with N = 20, H = 3 and R = 30. In each round the hub
+# sends each player the word that its partner played in the same round of the source, the trial of the first run (2026-11-28) with
+# the same row and c (yoke-source.json). So the exposure is the exposure of the source, and a play reaches only the memory of its player.
+# Each other key is the key of g7-main-mid.toml. It has 23,760 calls. Commit this file before the run. Do not look at a contrast
+# before all trials of this file and of g7-yoke-anchor-mid.toml end (stop rule 7).
+name = "g7-yoke-mid"
+model = "openrouter/qwen/qwen3.8-27b"
+pin = {provider = "deepinfra/fp8", temperature = 0.5, reply_tokens = 16}
+task_modules = ["naming"]
+tasks = ["naming-3-a", "naming-3-b", "naming-4-a", "naming-4-b", "naming-5-a", "naming-5-b", "naming-7-a", "naming-7-b", "naming-8-a", "naming-8-b", "naming-10-a", "naming-10-b"]
+arrangements = ["naming:n20h3c2y", "naming:n20h3c3y", "naming:n20h3c4y", "naming:n20h3c5y"]
+repeats = 1
+calls = 600
+tokens = 1440000
+messages = 0

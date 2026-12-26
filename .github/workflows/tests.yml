@@ -1,0 +1,31 @@
+# Run the local and Docker suites with the stub model on a hosted runner.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        files: ['test_g*.py', 'test_[!g]*.py']  # Each test file matches exactly one pattern, also a new one.
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, 2026-07-16
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6, 2026-06-23
+        with:
+          python-version: "3.12"
+      - name: Install the locked packages
+        run: python -m venv .venv && .venv/bin/pip install --quiet --require-hashes -r measure/requirements.lock
+      - name: Run the gate and the local and Docker suites
+        env:
+          LAB_DOCKER: '1'
+          FILES: ${{ matrix.files }}
+        run: bash tests/run.sh -p "$FILES"

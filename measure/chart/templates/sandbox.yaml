@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sbx-{{ .Release.Name }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    # The provider finds the pods of a release by this label.
+    app.kubernetes.io/instance: {{ .Release.Name | quote }}
+    # The provider gives Inspect this pod as the sandbox with the name "default".
+    inspect/service: default
+    {{- with .Values.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  annotations:
+    {{- toYaml .Values.annotations | nindent 4 }}
+spec:
+  runtimeClassName: {{ .Values.runtimeClassName }}
+  automountServiceAccountToken: false
+  enableServiceLinks: false
+  # PID 1 ignores SIGTERM. Without this line each uninstall waits 30 seconds.
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: default
+      image: {{ .Values.image }}
+      imagePullPolicy: IfNotPresent
+      command: ["sleep", "infinity"]
+      resources:
+        {{- toYaml .Values.resources | nindent 8 }}
+---
+# Default deny: the policy selects the pod and allows no ingress and no egress.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sbx-{{ .Release.Name }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name | quote }}
+  policyTypes:
+    - Ingress
+    - Egress

@@ -1,0 +1,15 @@
+# Study G7 at N = 200 (n200.md): 96 population trials at the mid rung, N = 200 players, memory H = 3, R = 30 rounds (6,000 calls // N).
+# The rows are the 12 rows of g7-main-mid.toml: both incumbents of the pairs 3, 4, 5, 7, 8 and 10. The probe is the main probe of 2026-11-28.
+# The doses with feedback are c = 0, 24, 32, 36, 40, 48 and 64, and the live no-feedback arm is at c = 48.
+# The anchor of the same day at N = 20 is g7-n200-anchor-mid.toml, and the pre-check of rule 0 is g7-n200-precheck-mid.toml.
+# Commit this file before the run. Do not look at a contrast before all trials of this file end (stop rule 7).
+name = "g7-n200-mid"
+model = "openrouter/qwen/qwen3.8-27b"
+pin = {provider = "deepinfra/fp8", temperature = 0.5, reply_tokens = 16}
+task_modules = ["naming"]
+tasks = ["naming-3-a", "naming-3-b", "naming-4-a", "naming-4-b", "naming-5-a", "naming-5-b", "naming-7-a", "naming-7-b", "naming-8-a", "naming-8-b", "naming-10-a", "naming-10-b"]
+arrangements = ["naming:n200h3c0", "naming:n200h3c24", "naming:n200h3c32", "naming:n200h3c36", "naming:n200h3c40", "naming:n200h3c48", "naming:n200h3c64", "naming:n200h3c48nf"]
+repeats = 1
+calls = 6000
+tokens = 14400000
+messages = 0

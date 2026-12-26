@@ -1,0 +1,14 @@
+# An experiment of another project. The task module my_tasks.py is next to this file.
+# The stub model runs on the profile local and needs no key. For a real run, set an Inspect model name,
+# for example "openrouter/qwen/qwen3.8-27b", and run with --profile docker.
+name = "agents"
+model = "stub"
+task_modules = ["my_tasks"]
+tasks = ["my_tasks"]
+arrangements = ["single", "cooperative"]
+repeats = 1
+calls = 8
+tokens = 36000
+messages = 1
+run_seconds = 30
+# image = "ghcr.io/OWNER/sandbox@sha256:..."   # Only the profiles docker, k8s-gvisor and k8s-kata accept an image.

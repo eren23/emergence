@@ -1,0 +1,11 @@
+# Study G7-SB2 (sandbox2.md, "The parts"): the 60 trials of g7-sandbox-main-mid.toml that G7-SB did not run on k8s-gvisor, at c = 0, 1,
+# 5 and 10 and the live no-feedback arm at c = 5, with no other change. With g7-sandbox-main-mid-c234.toml it makes the full file. No model call.
+name = "g7-sandbox"
+model = "stub"
+task_modules = ["naming"]
+tasks = ["naming-3-a", "naming-3-b", "naming-4-a", "naming-4-b", "naming-5-a", "naming-5-b", "naming-7-a", "naming-7-b", "naming-8-a", "naming-8-b", "naming-10-a", "naming-10-b"]
+arrangements = ["naming:n20h3c0sb", "naming:n20h3c1sb", "naming:n20h3c5sb", "naming:n20h3c10sb", "naming:n20h3c5nfsb"]
+repeats = 1
+calls = 600
+tokens = 1440000
+messages = 0

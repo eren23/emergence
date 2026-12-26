@@ -1,0 +1,6 @@
+inspect-ai
+inspect-k8s-sandbox
+openai
+# The dev extra of pyproject.toml: the gate of tests/run.sh. The lint preset is for these versions.
+mypy==1.19.1
+ruff==0.15.22

@@ -1,0 +1,4 @@
+apiVersion: v2
+name: g0-sandbox
+description: One gVisor pod for each Inspect sample, with a default-deny network policy.
+version: 0.1.0

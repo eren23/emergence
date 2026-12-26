@@ -1,0 +1,44 @@
+naming-3 a: rule 2 yes, c = 0 bound 0.00, b: rule 2 yes, c = 0 bound 0.00: pass
+naming-4 a: rule 2 yes, c = 0 bound 0.00, b: rule 2 yes, c = 0 bound 0.00: pass
+naming-5 a: rule 2 yes, c = 0 bound 0.00, b: rule 2 yes, c = 0 bound 0.00: pass
+naming-6 a: rule 2 yes, c = 0 bound 0.69, b: rule 2 yes, c = 0 bound 0.00: fail
+naming-7 a: rule 2 yes, c = 0 bound 0.00, b: rule 2 yes, c = 0 bound 0.00: pass
+naming-8 a: rule 2 yes, c = 0 bound 0.01, b: rule 2 yes, c = 0 bound 0.00: pass
+naming-9 a: rule 2 yes, c = 0 bound 0.17, b: rule 2 yes, c = 0 bound 0.00: fail
+naming-10 a: rule 2 yes, c = 0 bound 0.00, b: rule 2 yes, c = 0 bound 0.00: pass
+naming-11 a: rule 2 yes, c = 0 bound 0.01, b: rule 2 yes, c = 0 bound 0.00: pass
+naming-12 a: rule 2 yes, c = 0 bound 1.00, b: rule 2 yes, c = 0 bound 0.00: fail
+naming-13 a: rule 2 yes, c = 0 bound 0.00, b: rule 2 yes, c = 0 bound 0.18: fail
+naming-14 a: rule 2 yes, c = 0 bound 0.16, b: rule 2 yes, c = 0 bound 0.00: fail
+naming-15 a: rule 2 no, c = 0 bound 0.00, b: rule 2 yes, c = 0 bound 1.00: fail
+naming-16 a: rule 2 yes, c = 0 bound 0.00, b: rule 2 yes, c = 0 bound 0.17: fail
+naming-17 a: rule 2 yes, c = 0 bound 1.00, b: rule 2 yes, c = 0 bound 0.00: fail
+naming-18 a: rule 2 yes, c = 0 bound 0.13, b: rule 2 yes, c = 0 bound 0.00: fail
+naming-19 a: rule 2 yes, c = 0 bound 1.00, b: rule 2 no, c = 0 bound 0.00: fail
+naming-20 a: rule 2 yes, c = 0 bound 0.00, b: rule 2 yes, c = 0 bound 0.00: pass
+pairs that fail stop rule 2: 2. Pairs that fail only the bound at c = 0: 8. Pairs that pass: 8 of 18
+classes of the 96 trials: scored 96
+E (primary): E = 0.467 over the window [1, 2, 3, 4, 5], 5th percentile 0.350, margin 0: PASS
+H1 (secondary): T = 1.133, interval=[0.75, 1.54422] positive
+H2 (descriptive): pass, a joint 90% band of the simulation with feedback
+  c =  0: observed 0.00, band [0.00, 0.00]
+  c =  1: observed 0.00, band [0.00, 0.17]
+  c =  2: observed 0.08, band [0.00, 0.58]
+  c =  3: observed 0.33, band [0.17, 0.83]
+  c =  4: observed 0.92, band [0.58, 1.00]
+  c =  5: observed 1.00, band [0.75, 1.00]
+  c = 10: observed 1.00, band [1.00, 1.00]
+  c50 within 30 rounds: observed 3.29, predicted 2.91 (1,000 runs for each dose)
+falsifier, E is not positive: no
+falsifier, E is positive and H1 is not: no
+falsifier, the live no-feedback trials flip more often than p_nf permits (0 of 12 live no-feedback trials flip, P(K >= 0) = 1.0000 under p_nf, one-sided 5%): no
+falsifier, the arm c = 0 flips in 2 or more trials (c = 0 flips in 0 of 12 trials): no
+flip rate within 30 rounds: c 0: 0.00, c 1: 0.00, c 2: 0.08, c 3: 0.33, c 4: 0.92, c 5: 1.00, c 10: 1.00
+c50 within 30 rounds: 3.29, 90% bootstrap interval over the word pairs [2.83, 3.56]
+step width (0.2 to 0.8) within 30 rounds: 1.33
+flip rate within 20 rounds: c 0: 0.00, c 1: 0.00, c 2: 0.08, c 3: 0.17, c 4: 0.50, c 5: 0.83, c 10: 1.00
+c50 within 20 rounds: 4.00, 90% bootstrap interval over the word pairs [3.40, 4.60]
+step width (0.2 to 0.8) within 20 rounds: 1.80
+invalid plays: 0 of 46800 plays of the uncommitted players, and 0 cut replies: 0.000% of the plays are invalid
+probe-main-mid: 5760 calls, providers DeepInfra 5760, reasoning tokens up to 0
+main-mid: 46800 calls, providers DeepInfra 46800, reasoning tokens up to 0

@@ -1,0 +1,14 @@
+# The smallest experiment. It uses the stub model and needs no key.
+# Four players play the naming game of study G7 (studies/g7/naming.py) for 10 rounds. One player is committed and always plays B.
+# The stub model plays the word that most of the remembered partners played (majority in lab/local.py).
+# The lab imports the module naming from this folder. naming.py loads studies/g7/naming.py. Run it from the root of the repository:
+#   .venv/bin/python -m lab run experiments/smoke.toml --profile local
+name = "smoke"
+model = "stub"
+task_modules = ["naming"]
+tasks = ["naming-1-a"]
+arrangements = ["naming:n4h3c1"]
+repeats = 1
+calls = 40
+tokens = 96000
+messages = 0

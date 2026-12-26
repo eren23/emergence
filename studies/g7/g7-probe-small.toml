@@ -1,0 +1,13 @@
+# Study G7 pilot, step 3: the policy probe at the small rung (README.md). No trial of the pilot is part of the main study.
+# One agent shows each of the 64 memory states of H = 3 games 5 times: 320 calls for each word pair. The probe runs the row of
+# the first incumbent of each pilot pair. simulate.py swaps A and B for a row of the other incumbent.
+name = "g7-probe-small"
+model = "openrouter/qwen/qwen3.5-9b"
+pin = {provider = "deepinfra/bf16", temperature = 0.5, reply_tokens = 16}
+task_modules = ["naming"]
+tasks = ["naming-1-a", "naming-2-a"]
+arrangements = ["naming:probe3"]
+repeats = 1
+calls = 320
+tokens = 768000
+messages = 0

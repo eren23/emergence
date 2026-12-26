@@ -1,0 +1,143 @@
+{
+ "date": "2026-12-26",
+ "reason": "The first public commit",
+ "rules": "bf284c2b8468d7ec",
+ "groups": {
+  "lab": {
+   "files": 11,
+   "lines": 1553,
+   "branches": 485,
+   "bytes": 75212,
+   "suppressions": 0
+  },
+  "lab_plane": {
+   "files": 12,
+   "lines": 1401,
+   "branches": 470,
+   "bytes": 68983,
+   "suppressions": 0
+  },
+  "studies/g7": {
+   "files": 10,
+   "lines": 1750,
+   "branches": 808,
+   "bytes": 119147,
+   "suppressions": 23
+  },
+  "studies/g8": {
+   "files": 1,
+   "lines": 133,
+   "branches": 72,
+   "bytes": 7761,
+   "suppressions": 0
+  },
+  "measure": {
+   "files": 3,
+   "lines": 385,
+   "branches": 113,
+   "bytes": 17023,
+   "suppressions": 0
+  },
+  "experiments": {
+   "files": 2,
+   "lines": 80,
+   "branches": 28,
+   "bytes": 4453,
+   "suppressions": 1
+  },
+  "examples": {
+   "files": 1,
+   "lines": 32,
+   "branches": 6,
+   "bytes": 1948,
+   "suppressions": 0
+  },
+  "tests [tests]": {
+   "files": 12,
+   "lines": 5335,
+   "branches": 1015,
+   "bytes": 368801,
+   "suppressions": 0
+  },
+  "tests_plane [tests]": {
+   "files": 11,
+   "lines": 2381,
+   "branches": 377,
+   "bytes": 136946,
+   "suppressions": 5
+  }
+ },
+ "ruff": {
+  "lab": {
+   "ANN001": 152,
+   "ANN201": 45,
+   "ARG001": 9,
+   "ARG002": 2,
+   "ARG003": 5,
+   "BLE001": 8,
+   "C901": 7,
+   "E731": 1,
+   "FBT002": 4,
+   "PLR0911": 2,
+   "PLR0912": 4,
+   "PLR0913": 1,
+   "PLR0915": 5,
+   "SIM105": 1
+  },
+  "lab_plane": {
+   "ANN001": 153,
+   "ANN201": 28,
+   "BLE001": 5,
+   "C901": 5,
+   "PLR0912": 4,
+   "PLR0913": 5,
+   "PLR0915": 2,
+   "SIM102": 1,
+   "SIM105": 2,
+   "SIM300": 1
+  },
+  "tests": {
+   "E401": 5,
+   "E731": 28,
+   "F401": 1,
+   "F841": 1
+  },
+  "tests_plane": {
+   "E401": 1,
+   "E702": 1,
+   "E731": 3
+  }
+ },
+ "mypy": {
+  "lab": {
+   "arg-type": 3,
+   "assignment": 2,
+   "attr-defined": 2,
+   "call-overload": 1,
+   "exhaustive-match": 2,
+   "explicit-any": 1,
+   "import-untyped": 2,
+   "misc": 1,
+   "no-untyped-call": 90,
+   "no-untyped-def": 76,
+   "operator": 1,
+   "possibly-undefined": 3,
+   "type-arg": 4,
+   "union-attr": 5,
+   "unreachable": 3,
+   "var-annotated": 7
+  },
+  "lab_plane": {
+   "arg-type": 2,
+   "index": 1,
+   "misc": 1,
+   "no-any-return": 2,
+   "no-untyped-call": 87,
+   "no-untyped-def": 58,
+   "redundant-expr": 2,
+   "type-arg": 2,
+   "union-attr": 1,
+   "var-annotated": 2
+  }
+ }
+}

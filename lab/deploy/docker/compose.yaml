@@ -1,0 +1,21 @@
+services:
+  default:
+    image: python:3.12-slim-bookworm
+    command: ["sleep", "infinity"]
+    init: true
+    user: "1000:1000"
+    working_dir: /work
+    network_mode: none
+    read_only: true
+    ipc: none
+    cap_drop: [ALL]
+    # Only the run script has the user 0. It needs these three to start a command as the user 1001 and to stop it.
+    cap_add: [SETUID, SETGID, KILL]
+    security_opt: [no-new-privileges:true]
+    cpus: 0.5
+    mem_limit: 256m
+    pids_limit: 128
+    tmpfs:
+      - /work:rw,nosuid,nodev,size=128m,mode=1777
+    labels:
+      lab.run: LAB_RUN_ID

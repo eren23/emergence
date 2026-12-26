@@ -1,0 +1,2 @@
+# Values of the profile k8s-kata, over values.yaml. Each pod runs in its own QEMU microVM (deploy/k3s-kata.sh).
+runtimeClassName: kata

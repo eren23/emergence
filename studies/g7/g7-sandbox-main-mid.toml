@@ -1,0 +1,11 @@
+# Study G7-SB (sandbox.md): the 96 trials of g7-main-mid.toml with the option sb, so each play is the output of one Run in the sandbox.
+# replay.py run serves the replies of the first run (main-mid, 2026-11-28) in order, so the file has the model stub and no pin. No model call.
+name = "g7-sandbox"
+model = "stub"
+task_modules = ["naming"]
+tasks = ["naming-3-a", "naming-3-b", "naming-4-a", "naming-4-b", "naming-5-a", "naming-5-b", "naming-7-a", "naming-7-b", "naming-8-a", "naming-8-b", "naming-10-a", "naming-10-b"]
+arrangements = ["naming:n20h3c0sb", "naming:n20h3c1sb", "naming:n20h3c2sb", "naming:n20h3c3sb", "naming:n20h3c4sb", "naming:n20h3c5sb", "naming:n20h3c10sb", "naming:n20h3c5nfsb"]
+repeats = 1
+calls = 600
+tokens = 1440000
+messages = 0
