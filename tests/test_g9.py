@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / 'studies/g9'
 sys.path.insert(0, str(STUDY))
 study, posthoc = importlib.import_module('study'), importlib.import_module('posthoc')
+del sys.modules['study'], sys.modules['posthoc']  # Studies G10 and G7 have modules with these names too, and their tests can run in the same process.
 tribes, naming = study.tribes, study.tribes.naming
 QWEN, GEMMA = 'openrouter/qwen/qwen3.8-27b', 'openrouter/google/gemma-4-31b-it'
 TASK = tribes.ROWS[0]['task']
