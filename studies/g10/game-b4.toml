@@ -1,0 +1,11 @@
+name = "g10-b4"
+model = "openrouter/openai/gpt-4o-mini"
+models = {b = "openrouter/ibm-granite/granite-4.2-8b"}
+pin = {provider = "openai", temperature = 0.5, reply_tokens = 16, providers = {b = "coreweave/bf16"}, no_reasoning = ["openrouter/openai/gpt-4o-mini"]}
+task_modules = ["worlds", "naming"]
+tasks = ["worlds-own-1", "worlds-own-2", "worlds-own-3", "worlds-own-4", "worlds-own-5", "worlds-own-6", "worlds-own-7", "worlds-own-8", "worlds-own-9", "worlds-own-10", "worlds-own-11", "worlds-own-12", "worlds-own-13", "worlds-own-14", "worlds-own-15", "worlds-own-16", "worlds-own-17", "worlds-own-18", "worlds-own-19", "worlds-own-20"]
+arrangements = ["worlds:g2n20w2h3i0p"]
+repeats = 1
+calls = 900
+tokens = 2160000
+messages = 0

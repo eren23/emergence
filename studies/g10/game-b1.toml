@@ -1,0 +1,11 @@
+name = "g10-b1"
+model = "openrouter/qwen/qwen3.8-27b"
+models = {b = "openrouter/deepseek/deepseek-v4.1-flash-1214"}
+pin = {provider = "parasail/fp8", temperature = 0.5, reply_tokens = 16}
+task_modules = ["worlds", "naming"]
+tasks = ["worlds-own-1", "worlds-own-2", "worlds-own-3", "worlds-own-4", "worlds-own-5", "worlds-own-6", "worlds-own-7", "worlds-own-8", "worlds-own-9", "worlds-own-10", "worlds-own-11", "worlds-own-12", "worlds-own-13", "worlds-own-14", "worlds-own-15", "worlds-own-16", "worlds-own-17", "worlds-own-18", "worlds-own-19", "worlds-own-20"]
+arrangements = ["worlds:g2n20w2h3i0p"]
+repeats = 1
+calls = 900
+tokens = 2160000
+messages = 0

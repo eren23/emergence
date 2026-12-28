@@ -613,6 +613,36 @@ class PackagingTests(unittest.TestCase):
             self.assertEqual(experiment(experiment_files(root, CONFIG + good)[0], 'local')[0]['pin'],
                              {'provider': 'deepinfra/fp8', 'temperature': 0, 'reply_tokens': 16})
 
+    def test_pin_can_name_the_provider_of_one_label_and_the_reasoning_of_one_model(self):
+        """Fault: the agents of one label go to the provider of another label, a model with no reasoning setting still gets one (then no
+        endpoint takes the request), or a wrong name in the pin has no effect and no error. Witness: the request bytes of two labels of one
+        experiment, also with the same model, and experiment files with a name that the experiment does not have. Verdict: only the named
+        label has the other provider, only the named model has no reasoning, and the file is refused."""
+        from lab.glue import experiment, of_label
+        one, other = 'openrouter/qwen/qwen3.5-9b', 'openrouter/openai/gpt-4o-mini'
+        pin = {'provider': 'parasail', 'temperature': 0.5}
+        def sent(second, pin):
+            config = {'model': one, 'models': {'b': second}, 'pin': pin}
+            return {name: json.loads(wire(of_label(config, label))) for name, label in (('first', ''), ('second', 'b'))}
+        plain, split = sent(other, pin), sent(other, {**pin, 'providers': {'b': 'openai'}, 'no_reasoning': [other]})
+        self.assertEqual(split['first'], plain['first'])
+        self.assertEqual(plain['first']['reasoning'], {'effort': 'none'})
+        want = {**plain['second'], 'provider': {**plain['second']['provider'], 'order': ['openai']}}
+        del want['reasoning']
+        self.assertEqual(split['second'], want)
+        same = sent(one, {**pin, 'providers': {'b': 'inferact-vllm/nvfp4'}})  # One model at two providers.
+        self.assertEqual(same['second'], {**same['first'], 'provider': {**same['first']['provider'], 'order': ['inferact-vllm/nvfp4']}})
+        text = CONFIG.replace('model = "stub"', f'model = "{one}"')
+        with temporary_root() as root:
+            for line, name in (('providers = {b = "openai"}', 'b'), (f'no_reasoning = ["{other}"]', other)):
+                with self.subTest(line=line):
+                    file = experiment_files(root, text + f'pin = {{provider = "parasail", temperature = 0.5, {line}}}\n')[0]
+                    self.assertRaisesRegex(ValueError, f"pin names '{name}', and the experiment has no such model", experiment, file, 'docker')
+            for line in ('providers = {}', 'providers = {b = 1}', 'no_reasoning = []', 'no_reasoning = "stub"'):
+                with self.subTest(line=line):
+                    file = experiment_files(root, CONFIG + f'pin = {{provider = "parasail", temperature = 0.5, {line}}}\n')[0]
+                    self.assertRaisesRegex(ValueError, 'pin must be', experiment, file, 'docker')
+
     def test_pin_reaches_the_model_through_the_call_site_and_sets_the_reserve(self):
         """Fault: the call site of the lab drops the pin, or reply_tokens sets the request but not the reserve of the driver, or the reverse.
         Witness: a trial on the profile local with the stub model and a pin with reply_tokens = 16, with the settings that the mock model
@@ -652,6 +682,67 @@ MockLLM.generate = generate
                 arguments = (Arrangement('one', step, {'a': Agent({}, 1, 100)}), task, stub(['dax']), None, record.append)
                 asyncio.run(drive(*arguments, *([reserve] if reserve else [])))
                 self.assertEqual([row['type'] for row in record], kinds)
+
+    def test_models_gives_each_agent_its_model(self):
+        """Fault: an agent with a model label calls the model of the experiment, or gets the request settings of another model, or the
+        record does not name the second model. Witness: a trial on the profile local with two agents, one with the label b, and the model
+        name and the extra body of each call that the mock model gets (json_replies adds a provider field for an openrouter/ model only).
+        Verdict: the agent with no label calls model, the agent with the label calls models.b, each with the body of its own model, and the
+        Trial row has models."""
+        from test_glue import rows, script_run, trial_config
+        module = """from lab.contract import Agent, Arrangement, CallModel, ModelReply, Start, Submit
+def step(state, event):
+    return state, [CallModel(state['ask'])] if isinstance(event, Start) else [Submit(event.text if isinstance(event, ModelReply) else '')]
+def make(calls, tokens, messages):
+    return Arrangement('two', step, {name: Agent({'ask': 'I am ' + name}, 1, 9999, model=label) for name, label in (('x', ''), ('y', 'b'))})
+"""
+        with temporary_root() as root:
+            (root / 'two_models.py').write_text(module)
+            seen = root / 'seen.jsonl'
+            setup = f"""import json
+from lab import glue
+import inspect_ai.model as models
+real, checked = models.get_model, glue.experiment
+def experiment(*args):  # The profile local takes only the stub model, so the names change after the check of the file.
+    config, trials = checked(*args)
+    return {{**config, 'model': 'openai/a', 'models': {{'b': 'openrouter/x/b'}}}}, trials
+glue.experiment = experiment
+def get_model(name, **options):
+    def output(messages, tools, choice, settings):
+        open({str(seen)!r}, 'a').write(json.dumps([name, messages[-1].text, settings.extra_body]) + '\\n')
+        return models.ModelOutput.from_content(name, 'no')
+    return real('mockllm/model', custom_outputs=output, memoize=False)
+models.get_model = get_model
+"""
+            result, out = script_run(root, setup, trial_config('two_models:make', calls=2) + 'json_replies = true\nmodels = {b = "stub"}\n')
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            body = {'response_format': {'type': 'json_object'}}
+            self.assertEqual(sorted(json.loads(line) for line in seen.read_text().splitlines()),
+                             [['openai/a', 'I am x', body], ['openrouter/x/b', 'I am y', {**body, 'provider': {'require_parameters': True}}]])
+            record = rows(next((out / 'trials').glob('*.jsonl')))
+            self.assertEqual((record[0]['model'], record[0]['models']), ('openai/a', {'b': 'openrouter/x/b'}))
+
+    def test_models_refuses_a_bad_table_and_an_unknown_label(self):
+        """Fault: a label with no model starts a paid run, a second model skips a rule of model, or the profile plane drops the key.
+        Witness: experiment files. Verdict: each refusal names the key, before any trial. A file with no models gives a config with no models."""
+        from lab.glue import experiment
+        two = CONFIG.replace('arrangements = ' + re.search(r'(?m)^arrangements = (.+)$', CONFIG)[1], 'arrangements = ["two_models:make"]')
+        pin = 'pin = {provider = "deepinfra/fp8", temperature = 0}\n'
+        real = CONFIG.replace('model = "stub"', 'model = "openrouter/x/a"')
+        cases = [(CONFIG + f'models = {value}\n', 'docker', 'models must be') for value in ('1', '{}', '{b = 1}', '{b = " "}', '{"" = "stub"}')] + [
+                 (CONFIG + 'models = {b = "stub"}\n', 'plane', 'profile plane cannot set models: the kernel gateway calls one model'),
+                 (CONFIG + 'models = {b = "openrouter/x/b"}\n', 'local', 'profile local requires model stub'),
+                 (real + pin + 'models = {b = "openai/gpt-5"}\n', 'docker', 'pin needs'),
+                 (two, 'local', "arrangement two_models:make has an agent with the model label 'b', and models has no such key"),
+                 (two + 'models = {c = "stub"}\n', 'local', "model label 'b'")]
+        with temporary_root() as root:
+            (root / 'two_models.py').write_text("from lab.contract import Agent, Arrangement\n"
+                                                "def make(calls, tokens, messages):\n    return Arrangement('two', None, {'y': Agent({}, 1, 99, model='b')})\n")
+            for text, profile, message in cases:
+                with self.subTest(line=text.splitlines()[-1], profile=profile):
+                    self.assertRaisesRegex(ValueError, message, experiment, experiment_files(root, text)[0], profile)
+            self.assertEqual(experiment(experiment_files(root, two + 'models = {b = "stub"}\n')[0], 'local')[0]['models'], {'b': 'stub'})
+            self.assertNotIn('models', experiment(experiment_files(root, CONFIG)[0], 'local')[0])
 
     def test_plane_extra_pins_the_kernel_sdk(self):
         """Fault: lab_plane imports runtime_orchestrator, and the package gives no way to install it. Witness: the optional dependencies

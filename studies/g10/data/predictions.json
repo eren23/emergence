@@ -1,0 +1,115 @@
+{
+ "studies": 2000,
+ "counts": {
+  "A-lean": {
+   "mean": 14.6,
+   "band": [
+    11,
+    18
+   ],
+   "games": 18
+  },
+  "A-fair": {
+   "mean": 13.9,
+   "band": [
+    10,
+    17
+   ],
+   "games": 18
+  },
+  "A-own": {
+   "mean": 16.3,
+   "band": [
+    11,
+    20
+   ],
+   "games": 20
+  },
+  "B1": {
+   "mean": 17.7,
+   "band": [
+    14,
+    20
+   ],
+   "games": 20
+  },
+  "B2": {
+   "mean": 17.0,
+   "band": [
+    13,
+    20
+   ],
+   "games": 20
+  },
+  "B3": {
+   "mean": 15.2,
+   "band": [
+    11,
+    19
+   ],
+   "games": 20
+  },
+  "B4": {
+   "mean": 0.0,
+   "band": [
+    0,
+    0
+   ],
+   "games": 20
+  },
+  "C-mixed-open": {
+   "mean": 7.5,
+   "band": [
+    5,
+    8
+   ],
+   "games": 8
+  },
+  "C-mixed-home": {
+   "mean": 0.1,
+   "band": [
+    0,
+    1
+   ],
+   "games": 8
+  },
+  "C-same-home": {
+   "mean": 7.5,
+   "band": [
+    5,
+    8
+   ],
+   "games": 8
+  },
+  "D1": {
+   "mean": 18.9,
+   "band": [
+    15,
+    20
+   ],
+   "games": 20
+  },
+  "D2": {
+   "mean": 19.4,
+   "band": [
+    17,
+    20
+   ],
+   "games": 20
+  }
+ },
+ "power": {
+  "A-lean": 0.979,
+  "A-fair": 0.887,
+  "A-own": 0.918,
+  "B1": 0.997,
+  "B2": 1.0,
+  "B3": 1.0,
+  "D1": 1.0,
+  "D2": 1.0,
+  "B3 more than B4": 1.0,
+  "C-mixed-open more than C-mixed-home": 0.994,
+  "C-same-home more than C-mixed-home": 0.996
+ },
+ "all bands": 0.975
+}

@@ -1,0 +1,10 @@
+name = "g9-probe-qwen"
+model = "openrouter/qwen/qwen3.8-27b"
+pin = {provider = "deepinfra/fp8", temperature = 0.5, reply_tokens = 16}
+task_modules = ["tribes", "naming"]
+tasks = ["naming-3-a", "naming-4-a", "naming-5-a", "naming-7-a", "naming-8-a"]
+arrangements = ["naming:probe3"]
+repeats = 1
+calls = 320
+tokens = 768000
+messages = 0

@@ -30,9 +30,14 @@ Count = Annotated[int, Field(ge=0)]
 Names = Annotated[list[str], Field(min_length=1), Predicate(lambda names: len(set(names)) == len(names))]
 
 
+Provider = Annotated[str, Field(pattern=r'^[a-z0-9][a-z0-9._/-]{0,63}\Z')]
+
+
 class Pin(TypedDict):  # Experiment gives it its config.
-    provider: Annotated[str, Field(pattern=r'^[a-z0-9][a-z0-9._/-]{0,63}\Z')]
+    provider: Provider
     temperature: Annotated[float, Field(ge=0, le=2)]
+    providers: NotRequired[Annotated[dict[str, Provider], Field(min_length=1)]]  # A label of models with its own provider.
+    no_reasoning: NotRequired[Names]  # The models with no reasoning setting. No endpoint takes the setting for them.
     reply_tokens: NotRequired[Annotated[int, Field(ge=1, le=contract.REPLY_TOKENS)]]
 
 
@@ -52,6 +57,7 @@ class Experiment(TypedDict):  # The keys of each profile. The profile plane read
 
 class Sandboxed(Experiment):  # The lab runs the steps in its sandbox and calls the model. Without pin, no request changes.
     pin: NotRequired[Pin]
+    models: NotRequired[Annotated[dict[Annotated[str, Field(pattern=r'\S')], Annotated[str, Field(pattern=r'\S')]], Field(min_length=1)]]
     run_seconds: NotRequired[Annotated[int, Field(ge=1, le=600)]]
 
 
@@ -63,11 +69,12 @@ class Container(Sandboxed):  # The defaults are in the compose file, in the char
 MUST = {'name': 'one folder name', 'model': 'a nonempty string', 'json_replies': 'true or false', 'run_seconds': 'an integer from 1 to 600',
         'image': 'an image reference, for example python:3.12-slim-bookworm',
         'pin': f'{{provider = "NAME", temperature = T}} and can add reply_tokens = K: one OpenRouter provider, a temperature from 0 to 2 '
-               f'and a reply limit from 1 to {contract.REPLY_TOKENS} tokens',
+               f'and a reply limit from 1 to {contract.REPLY_TOKENS} tokens. providers = {{LABEL = "NAME"}} is for a label of models, and no_reasoning = ["MODEL"] for a model',
+        'models': '{NAME = "MODEL", ...}: the model of each agent with the model label NAME',
         **dict.fromkeys(('repeats', 'calls', 'tokens', 'messages'), 'an integer within its limit'),
         **dict.fromkeys(('tasks', 'arrangements', 'task_modules'), 'a nonempty list of distinct names')}
 CANNOT = {'image': 'only docker, k8s-gvisor and k8s-kata can', 'run_seconds': 'the kernel sets the time of a step',
-          'pin': 'the kernel gateway makes the request'}
+          'pin': 'the kernel gateway makes the request', 'models': 'the kernel gateway calls one model'}
 
 
 # The profile of a run, parsed one time from its name. A branch that depends on the profile matches on its type.
@@ -135,8 +142,9 @@ def generate_config(config, max_tokens):
     """The settings of each model request. Reasoning is off, because reasoning tokens filled the reply limit of the
     pilot, and the replies were empty. The OpenAI client puts extra_body in the request. Without pin, the provider sets the temperature."""
     from inspect_ai.model import GenerateConfig
-    return GenerateConfig(max_tokens=max_tokens, reasoning_effort='none', extra_body=request_body(config),
-                          temperature=config.get('pin', {}).get('temperature'))
+    pin = config.get('pin', {})
+    return GenerateConfig(max_tokens=max_tokens, reasoning_effort=None if config['model'] in pin.get('no_reasoning', []) else 'none',
+                          extra_body=request_body(config), temperature=pin.get('temperature'))
 
 
 def modules(config):
@@ -170,13 +178,32 @@ def read_config(path: str | Path, profile: str) -> Experiment:
     except ValidationError as error:
         raise ValueError(explain(error, profile)) from None
     # Keep the original TOML number in run.json. Validation converts an integer temperature to a float.
+    names = set(named_models(config).values())
     if isinstance(pin := config.get('pin'), dict):
         pin.update(raw['pin'])
-    if isinstance(kind, Local) and config['model'] != 'stub':
+        if unknown := sorted(pin.get('providers', {}).keys() - named_models(config).keys() | {*pin.get('no_reasoning', [])} - names):
+            raise ValueError(f'pin names {unknown[0]!r}, and the experiment has no such model')
+    if isinstance(kind, Local) and names != {'stub'}:
         raise ValueError('profile local requires model stub')
-    if 'pin' in config and not (config['model'] == 'stub' or config['model'].startswith('openrouter/')):
+    if 'pin' in config and not all(name == 'stub' or name.startswith('openrouter/') for name in names):
         raise ValueError('pin needs an openrouter/ model or the stub model')
     return config
+
+
+def named_models(config: Experiment) -> dict[str, str]:
+    """The model of each label of an agent. The label '' has the model of the experiment."""
+    models = config.get('models')
+    return {'': config['model'], **(models if isinstance(models, dict) else {})}
+
+
+def of_label(config: Sandboxed, label: str) -> Sandboxed:
+    """The experiment as the agents with this model label see it: its model, and its provider if the pin has one for the label."""
+    found = config.copy()
+    found['model'] = named_models(config)[label]
+    if 'pin' in config and label in (own := config['pin'].get('providers', {})):
+        found['pin'] = config['pin'].copy()
+        found['pin']['provider'] = own[label]
+    return found
 
 
 def check_budget(name: str, made: contract.Arrangement, config: Experiment) -> None:
@@ -202,6 +229,8 @@ def custom_arrangement(name: str, config: Experiment, kind: Profile) -> contract
     if not isinstance(made, contract.Arrangement):
         raise ValueError(f'arrangement {name} must return a contract.Arrangement')
     check_budget(name, made, config)
+    if unknown := sorted({agent.model for agent in made.agents.values()} - named_models(config).keys()):
+        raise ValueError(f'arrangement {name} has an agent with the model label {unknown[0]!r}, and models has no such key')
     return made
 
 
@@ -415,9 +444,13 @@ def evaluate(config, profile, folder, trials, run_id, parallel):
     def header(trial: contract.Planned) -> contract.TrialRow:
         attempts = [int(p.stem.rsplit('.', 1)[1])
                     for p in (folder / 'trials').glob(trial['id'] + '.*.jsonl')]
-        return {'type': 'Trial', **trial, 'attempt': max(attempts, default=0) + 1,
+        row: contract.TrialRow = {'type': 'Trial', 'id': trial['id'], 'task': trial['task'], 'arrangement': trial['arrangement'],
+                'repeat': trial['repeat'], 'attempt': max(attempts, default=0) + 1,
                 'run_id': run_id, 'profile': profile, 'time': time.time(),
                 'model': config['model'], 'code': code, 'limits': {key: config[key] for key in ('calls', 'tokens', 'messages')}}
+        if 'models' in config:
+            row['models'] = config['models']
+        return row
     box = {Local: local.sandbox, Docker: docker_run, K8s: k8s_run, Plane: k8s_run, MicroVM: microvm_run}[type(kind)]
     if 'run_seconds' in config:
         box = functools.partial(box, seconds=config['run_seconds'])
@@ -454,8 +487,9 @@ def evaluate(config, profile, folder, trials, run_id, parallel):
             async def call(agent, prompt, max_tokens):
                 if stopped:
                     raise KeyLimit(stopped)
+                seen = of_label(config, made.agents[agent].model)
                 try:
-                    result = await model.generate(prompt, config=generate_config(config, max_tokens))
+                    result = await models[seen['model']].generate(prompt, config=generate_config(seen, max_tokens))
                 except Exception as error:
                     cause = refusal(error)
                     if cause is error:
@@ -499,8 +533,8 @@ def evaluate(config, profile, folder, trials, run_id, parallel):
                     from lab_plane.profile import drive_trial
                     answers = await drive_trial(config, trial, task, emit, folder=folder, run_id=run_id)
                 else:
-                    make = arrangement(trial['arrangement'])
-                    answers = await drive(make(calls=config['calls'], tokens=config['tokens'], messages=config['messages']), task, call, box, emit,
+                    made = arrangement(trial['arrangement'])(calls=config['calls'], tokens=config['tokens'], messages=config['messages'])
+                    answers = await drive(made, task, call, box, emit,
                                           config.get('pin', {}).get('reply_tokens', contract.REPLY_TOKENS))
                 selection = {}
                 def judge():
@@ -536,14 +570,12 @@ def evaluate(config, profile, folder, trials, run_id, parallel):
     error = 'Inspect did not complete the sample'
     context = namespace(folder, run_id) if isinstance(kind, K8s | Plane) else None  # A setup error is no trial result. The trials stay pending.
     try:
-        if config['model'] == 'stub' or isinstance(kind, Plane):  # On plane the kernel gateway calls the model.
-            def output(messages, tools, choice, options):
-                reply = ModelOutput.from_content('stub', local.reply('solver', messages[-1].text))
-                reply.usage = ModelUsage(input_tokens=0, output_tokens=1, total_tokens=1)
-                return reply
-            model = get_model('mockllm/model', custom_outputs=output)
-        else:
-            model = get_model(config['model'])
+        def output(messages, tools, choice, options):
+            reply = ModelOutput.from_content('stub', local.reply('solver', messages[-1].text))
+            reply.usage = ModelUsage(input_tokens=0, output_tokens=1, total_tokens=1)
+            return reply
+        models = {name: get_model('mockllm/model', custom_outputs=output) if name == 'stub' or isinstance(kind, Plane) else get_model(name)
+                  for name in set(named_models(config).values())}  # On plane the kernel gateway calls the model.
         match kind:
             case Local():
                 sandbox: SandboxEnvironmentSpec | tuple[str, str] | None = None
@@ -570,7 +602,7 @@ def evaluate(config, profile, folder, trials, run_id, parallel):
                 assert_never(kind)
         task = Task(name='lab-' + run_id, dataset=[Sample(id=t['id'], input=catalog[t['task']].prompt) for t in trials],
                     solver=trial_solver(), sandbox=sandbox)
-        logs = eval(task, model=model, log_dir=str(folder / 'inspect'), display='none',
+        logs = eval(task, model=models[config['model']], log_dir=str(folder / 'inspect'), display='none',
                     max_samples=parallel, fail_on_error=False, log_model_api=True, sandbox_cleanup=True, ctl_server=False)
         if not logs or any(log.status == 'cancelled' for log in logs):  # SIGINT: Inspect cancels and returns. The trials stay pending.
             raise KeyboardInterrupt
