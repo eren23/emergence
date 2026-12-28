@@ -188,8 +188,14 @@ The optional key `pin = {provider = "NAME", temperature = T}` asks OpenRouter fo
 Each request then has `provider.order` with the one name, `allow_fallbacks = false`, `require_parameters = true` and the temperature.
 So a variant such as `deepinfra/bf16` cannot go to an endpoint that ignores a setting.
 The pin can also set `reply_tokens = K` (1 to 2,048): the reply limit of each call, and the tokens that the driver reserves for each call. Without it, both stay at 2,048.
+With `models`, `providers = {LABEL = "NAME"}` in the pin gives the agents of one label their own provider, for example `providers = {b = "openai"}`. So one model can also play at two providers. `no_reasoning = ["MODEL"]` names the models that have no reasoning setting. The lab turns reasoning off for all other models, and OpenRouter finds no endpoint if a model does not know that setting.
 Use the pin when a probe of one agent must predict a population: without it, the two runs can meet different providers and defaults.
 The key needs an `openrouter/` model or the stub model, and the profile `plane` refuses it. Without the key, no request body changes (a test pins each body).
+
+The optional table `models = {NAME = "MODEL", ...}` gives some agents another model than `model`, for example `models = {b = "openrouter/google/gemma-4-31b-it"}`.
+An arrangement names the model of an agent with its label: `Agent(state, calls, tokens, peers, model="b")`. An agent with no label uses `model`.
+The lab refuses an arrangement with a label that `models` does not have. `json_replies` and `pin` apply to each model, and their rules hold for each model.
+The `Trial` row of the record then has `models` too. The profile `local` takes only the stub model, and the profile `plane` refuses the key.
 
 The optional key `task_modules` names Python modules that add task families, for example `task_modules = ["my_tasks"]`.
 The lab imports each module from the folder of the experiment file. The module name is the family name, and `tasks` can name it.
@@ -317,6 +323,9 @@ Each object has `"schema": 1`. A later lab can add fields to schema 1. A changed
 | `experiments/g5_contrasts.py` | The analysis of study G5. The bootstrap over tasks of study G7 (`studies/g7/analysis.py`) comes from it. |
 | `studies/g7/` | Study G7, a committed minority tips a naming convention: the hub and its players, the policy probe, the simulation, the dry plan, the pair screen and the analysis, the post-hoc checks, the protocol and the experiment files of the pilot and the main study. `studies/g7/README.md` has the design and the steps, and `docs/study-report-g7.md` has the result. |
 | `studies/g8/` | Study G8, the design of a fair test of cooperation, with its simulation and the reason that it did not run |
+| `studies/g9/` | Study G9, two tribes of two models: the design and the predictions, fixed before the run, and the result (`result.md`) |
+| `studies/g10/` | Study G10, why one word wins: the word map of 12 models, a simulator that starts from it, 200 games with their predictions, and the result (`result.md`) |
+| `site/` | The documentation site. `tests/test_site.py` writes the numbers of its pictures from the study data |
 | `lab_plane/`, `tests_plane/`, `deploy/plane/` | The driver of the profile `plane`, its tests and its image |
 | `tests/` | Contract, driver, selection, command, study G7 and isolation tests |
 

@@ -1,13 +1,13 @@
 {
- "date": "2026-12-26",
- "reason": "The first public commit",
- "rules": "bf284c2b8468d7ec",
+ "date": "2026-12-28",
+ "reason": "Study G10: the word map, the simulator, the game files, the verdicts and the saved games",
+ "rules": "29ed73e22ccf0d98",
  "groups": {
   "lab": {
    "files": 11,
-   "lines": 1553,
-   "branches": 485,
-   "bytes": 75212,
+   "lines": 1581,
+   "branches": 495,
+   "bytes": 77475,
    "suppressions": 0
   },
   "lab_plane": {
@@ -29,6 +29,20 @@
    "lines": 133,
    "branches": 72,
    "bytes": 7761,
+   "suppressions": 0
+  },
+  "studies/g9": {
+   "files": 3,
+   "lines": 467,
+   "branches": 237,
+   "bytes": 30453,
+   "suppressions": 0
+  },
+  "studies/g10": {
+   "files": 4,
+   "lines": 1254,
+   "branches": 561,
+   "bytes": 77485,
    "suppressions": 0
   },
   "measure": {
@@ -53,10 +67,10 @@
    "suppressions": 0
   },
   "tests [tests]": {
-   "files": 12,
-   "lines": 5335,
-   "branches": 1015,
-   "bytes": 368801,
+   "files": 15,
+   "lines": 6116,
+   "branches": 1280,
+   "bytes": 426581,
    "suppressions": 0
   },
   "tests_plane [tests]": {
@@ -71,7 +85,7 @@
   "lab": {
    "ANN001": 152,
    "ANN201": 45,
-   "ARG001": 9,
+   "ARG001": 8,
    "ARG002": 2,
    "ARG003": 5,
    "BLE001": 8,

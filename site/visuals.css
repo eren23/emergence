@@ -1,0 +1,64 @@
+/* Colors: "rop" (A) is blue, "kib" (B) is orange. In the results, violet is one word, green is both words, gray is not decided.
+   Both sets are checked for color blindness on both backgrounds. */
+.viz, .flow {
+  --a: #257de0; --b: #f47230; --both: #00b894; --none: #8a8a8a; --one: #6a4ce2; --ink: #191919; --soft: #666; --line: #c2c2c2; --grid: #e7e7e7;
+  --band: #d3cbf7; --s1: #84b9f3; --s2: #338ced; --s3: #1b64be; --s4: #0e3d7e;
+  margin: 1.5em 0; color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.4rem; line-height: 1.5;
+}
+:is(.navy, .coal, .ayu) :is(.viz, .flow) {
+  --a: #338ced; --b: #e76624; --both: #00a888; --none: #7d7d7d; --one: #9887ef; --ink: #efefef; --soft: #9c9c9c; --line: #5a5a5a; --grid: #303030;
+  --band: #463a80; --s1: #cce3fd; --s2: #84b9f3; --s3: #338ced; --s4: #1b64be;
+}
+.viz svg { display: block; width: 100%; height: auto; font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+.viz text { fill: var(--soft); }
+.viz text.strong { fill: var(--ink); font-weight: 600; font-size: 13px; }
+.viz text.inside { fill: #111; font-weight: 600; pointer-events: none; }
+.viz text.word { font-size: 11px; }
+.viz text.inside.one { fill: #fff; } :is(.navy, .coal, .ayu) .viz text.inside.one { fill: #111; }
+.viz .A { fill: var(--a); } .viz .B { fill: var(--b); } .viz .one { fill: var(--one); } .viz .two { fill: var(--both); } .viz .open { fill: var(--none); }
+.viz .bar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: .6rem 0; }
+.viz .bar > span { color: var(--soft); }
+.viz button {
+  font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: .3rem 1.1rem; cursor: pointer;
+}
+.viz button:hover { border-color: var(--ink); }
+.viz button[aria-pressed=true], .viz button.go { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.viz button:disabled { opacity: .4; cursor: default; }
+.viz input[type=range] { display: block; width: 88.4%; margin: .2rem 0 0 11.6%; accent-color: var(--ink); }
+.viz .now { min-height: 3em; margin: .6rem 0 0; }
+.viz .key { display: flex; flex-wrap: wrap; gap: 0 1.6rem; color: var(--soft); margin: .4rem 0; }
+.viz .key i { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: 3px; margin-right: .5rem; vertical-align: -1px; }
+.viz .key i.ring { background: none !important; border: 2px solid var(--ink); border-radius: 50%; }
+.viz .key i.thin { height: 3px; width: 1.8rem; vertical-align: 4px; }
+.viz .dot { transition: fill .25s; stroke: var(--bg); stroke-width: 2; }
+.viz .dot.firm { stroke: var(--ink); stroke-width: 2.5; }
+.viz .tie { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.viz .tie.same { stroke: var(--ink); stroke-width: 2.5; }
+.viz .axis { stroke: var(--line); } .viz .grid { stroke: var(--grid); }
+.viz .half { stroke: var(--soft); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.viz .band { fill: var(--band); } .viz .mean { stroke: var(--ink); stroke-width: 2; } .viz .real { stroke: var(--bg); stroke-width: 2; }
+.viz .grow { transition: width .4s; } .viz .sweep { transition: width 1.6s linear; }
+.viz .curve { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.viz .hit { fill: transparent; cursor: default; } .viz .hit:focus { outline: none; stroke: var(--ink); stroke-width: 1.5; }
+.viz .part:hover, .viz .part:focus { opacity: .85; outline: none; }
+.viz { position: relative; }
+.viz .tip {
+  position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 12px)); background: var(--ink); color: var(--bg);
+  border-radius: 6px; padding: .3rem .9rem; font-size: 1.3rem; white-space: nowrap; z-index: 2;
+}
+.viz .tip[hidden] { display: none; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: .6rem 0; }
+.flow > * { flex: 1 1 8rem; position: relative; border: 1px solid var(--line); border-radius: 8px; padding: .7rem 1rem; margin-right: 2.2rem; }
+.flow > *:last-child { margin-right: 0; }
+.flow > *:not(:last-child)::after { content: "→"; position: absolute; right: -1.9rem; top: 50%; transform: translateY(-50%); color: var(--soft); }
+.flow b { display: block; } .flow small { display: block; opacity: .75; font-size: 1.25rem; line-height: 1.35; }
+@media (max-width: 600px) {
+  .viz text, .viz text.strong { font-size: 16px; }
+  .flow { flex-direction: column; gap: 2.2rem; } .flow > * { flex: none; margin-right: 0; }
+  .flow > *:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -2.1rem; transform: none; }
+}
+@media print {
+  :is(.light, .rust, .navy, .coal, .ayu) :is(.viz, .flow) { --ink: #191919; --soft: #666; --line: #c2c2c2; color: #191919; }
+  .viz .key i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .viz .bar, .viz input { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .viz .dot, .viz .grow, .viz .sweep { transition: none; } }

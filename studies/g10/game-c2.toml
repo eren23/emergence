@@ -1,0 +1,11 @@
+name = "g10-c2"
+model = "openrouter/qwen/qwen3.8-27b"
+models = {b = "openrouter/qwen/qwen3.8-27b", c = "openrouter/qwen/qwen3.8-27b", d = "openrouter/qwen/qwen3.8-27b"}
+pin = {provider = "parasail/fp8", temperature = 0.5, reply_tokens = 16}
+task_modules = ["worlds", "naming"]
+tasks = ["worlds-own-1", "worlds-own-2", "worlds-own-3", "worlds-own-4", "worlds-own-5", "worlds-own-6", "worlds-own-7", "worlds-own-8"]
+arrangements = ["worlds:g4n40w4h3i80p"]
+repeats = 1
+calls = 6000
+tokens = 14400000
+messages = 0

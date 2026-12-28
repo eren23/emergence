@@ -1,0 +1,15 @@
+[book]
+title = "emergence"
+description = "A small lab for experiments with groups of AI agents"
+authors = ["eren23"]
+language = "en"
+src = "src"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+site-url = "/emergence/"
+git-repository-url = "https://github.com/eren23/emergence"
+edit-url-template = "https://github.com/eren23/emergence/edit/main/site/{path}"
+additional-css = ["visuals.css"]
+additional-js = ["data.js", "visuals.js"]

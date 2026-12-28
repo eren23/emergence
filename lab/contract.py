@@ -81,6 +81,7 @@ class Agent:
     calls: int                   # The most model calls that the driver permits.
     tokens: int                  # The most model tokens that the driver permits.
     peers: tuple[str, ...] = ()  # The agents that can get a `Send` of this agent.
+    model: str = ''              # A name of `models` in the experiment file. Empty: `model` of the experiment.
 
 
 @dataclass(frozen=True)
@@ -109,6 +110,7 @@ class TrialRow(Planned):  # The first row of each attempt.
     profile: str
     time: float
     model: str
+    models: NotRequired[dict[str, str]]  # Only if the experiment has models.
     code: str
     limits: dict[str, int]
 

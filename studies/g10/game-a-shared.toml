@@ -1,0 +1,11 @@
+name = "g10-a-shared"
+model = "openrouter/qwen/qwen3.8-27b"
+models = {b = "openrouter/google/gemma-4-31b-it"}
+pin = {provider = "parasail/fp8", temperature = 0.5, reply_tokens = 16, providers = {b = "primeintellect/fp8"}}
+task_modules = ["worlds", "naming"]
+tasks = ["worlds-lean-1", "worlds-lean-2", "worlds-lean-3", "worlds-lean-4", "worlds-lean-5", "worlds-lean-6", "worlds-lean-7", "worlds-lean-8", "worlds-lean-9", "worlds-lean-10", "worlds-lean-11", "worlds-lean-12", "worlds-lean-13", "worlds-lean-14", "worlds-lean-15", "worlds-lean-16", "worlds-lean-17", "worlds-lean-18", "worlds-fair-1", "worlds-fair-2", "worlds-fair-3", "worlds-fair-4", "worlds-fair-5", "worlds-fair-6", "worlds-fair-7", "worlds-fair-8", "worlds-fair-9", "worlds-fair-10", "worlds-fair-11", "worlds-fair-12", "worlds-fair-13", "worlds-fair-14", "worlds-fair-15", "worlds-fair-16", "worlds-fair-17", "worlds-fair-18"]
+arrangements = ["worlds:g2n20w2h3i60"]
+repeats = 1
+calls = 900
+tokens = 2160000
+messages = 0

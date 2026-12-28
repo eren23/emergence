@@ -1,0 +1,22 @@
+the stop rules hold: calls {'openrouter/google/gemma-4-31b-it': 47093, 'openrouter/qwen/qwen3.8-27b': 47060}, calls that break rule 0 0, replies that are not valid 0, calls with no reply 10, scored trials with no complete log 0
+100 scored trials. Not scored: 0
+home   0, B  :  9 of 20, band 8 to 15 of 20
+home   0, two:  0 of 20, band 0 to 0 of 20
+home  60, B  : 12 of 20, band 9 to 16 of 20
+home  60, two:  0 of 20, band 0 to 3 of 20
+home  70, B  : 12 of 20, band 7 to 15 of 20
+home  70, two:  2 of 20, band 0 to 7 of 20
+home  80, B  :  7 of 20, band 3 to 11 of 20
+home  80, two: 10 of 20, band 5 to 13 of 20
+home  90, B  :  2 of 20, band 0 to 5 of 20
+home  90, two: 16 of 20, band 13 to 19 of 20
+H1, who wins at a home preference above 0: gemma (33 to 10 decided trials, p 0.0006)
+H2, closed tribes keep two words: yes (p 7.709e-08)
+half of the worlds keep two words at a home preference of 80.0 (band 78.2 to 83.8)
+H3, the simulation holds: yes
+openrouter/qwen/qwen3.8-27b, the B share of the probe replies by the partner plays B in memory:
+  G7: 0 B 0.020, 1 B 0.397, 2 B 0.642, 3 B 0.980
+  now: 0 B 0.010, 1 B 0.412, 2 B 0.652, 3 B 0.980
+openrouter/google/gemma-4-31b-it, the B share of the probe replies by the partner plays B in memory:
+  G7: 0 B 0.000, 1 B 0.327, 2 B 0.680, 3 B 1.000
+  now: 0 B 0.010, 1 B 0.355, 2 B 0.683, 3 B 1.000

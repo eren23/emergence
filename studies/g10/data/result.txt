@@ -1,0 +1,58 @@
+a-own: the stop rules hold: calls {'qwen/qwen3.8-27b': 9000, 'google/gemma-4-31b-it@primeintellect/fp8': 9000}, calls that break rule 0 0, replies that are not valid 0, calls with no reply 0, scored games with no complete log 0. Outcomes: [('1', 18), ('0', 2)]
+a-shared: the stop rules hold: calls {'qwen/qwen3.8-27b': 16200, 'google/gemma-4-31b-it@primeintellect/fp8': 16200}, calls that break rule 0 0, replies that are not valid 0, calls with no reply 30, scored games with no complete log 0. Outcomes: [('1', 23), ('0', 9), ('open', 4)]
+b1: the stop rules hold: calls {'qwen/qwen3.8-27b': 9000, 'deepseek/deepseek-v4.1-flash-1214': 9000}, calls that break rule 0 0, replies that are not valid 0, calls with no reply 0, scored games with no complete log 0. Outcomes: [('1', 18), ('0', 1), ('open', 1)]
+b2: the stop rules hold: calls {'deepseek/deepseek-v4.1-flash-1214': 9000, 'minimax/minimax-m3': 9000}, calls that break rule 0 0, replies that are not valid {'minimax/minimax-m3': 9}, calls with no reply 12, scored games with no complete log 0. Outcomes: [('1', 15), ('open', 4), ('0', 1)]
+b3: the stop rules hold: calls {'minimax/minimax-m3': 9000, 'openai/gpt-4o-mini': 9000}, calls that break rule 0 0, replies that are not valid {'minimax/minimax-m3': 7}, calls with no reply 0, scored games with no complete log 0. Outcomes: [('1', 14), ('open', 6)]
+b4: the stop rules hold: calls {'openai/gpt-4o-mini': 9000, 'ibm-granite/granite-4.2-8b': 9000}, calls that break rule 0 0, replies that are not valid 0, calls with no reply 0, scored games with no complete log 0. Outcomes: [('own', 13), ('open', 7)]
+c1: the stop rules hold: calls {'qwen/qwen3.8-27b': 24000, 'google/gemma-4-31b-it@primeintellect/fp8': 24000, 'deepseek/deepseek-v4.1-flash-1214': 24000, 'ibm-granite/granite-4.2-8b': 24000}, calls that break rule 0 0, replies that are not valid {'qwen/qwen3.8-27b': 7, 'deepseek/deepseek-v4.1-flash-1214': 7, 'ibm-granite/granite-4.2-8b': 15}, calls with no reply 9, scored games with no complete log 0. Outcomes: [('open', 8), ('3', 8)]
+c2: the stop rules hold: calls {'qwen/qwen3.8-27b': 48000}, calls that break rule 0 0, replies that are not valid {'qwen/qwen3.8-27b': 29}, calls with no reply 0, scored games with no complete log 0. Outcomes: [('3', 3), ('open', 3), ('2', 2)]
+d1: the stop rules hold: calls {'qwen/qwen3.8-27b': 9000, 'qwen/qwen3.8-27b@inferact-vllm/nvfp4': 9000}, calls that break rule 0 0, replies that are not valid 0, calls with no reply 0, scored games with no complete log 0. Outcomes: [('1', 20)]
+d2: the stop rules hold: calls {'google/gemma-4-31b-it@coreweave/fp4': 9000, 'google/gemma-4-31b-it@inworld/us': 9000}, calls that break rule 0 0, replies that are not valid 0, calls with no reply 0, scored games with no complete log 0. Outcomes: [('1', 20)]
+
+held       shared words, one wins with both models in the simulation: that word wins: 15 of 18 (predicted 14.6, band 11 to 18), the opposite 2
+held       shared words, none wins with both models in the simulation: the word of Gemma wins: 12 of 18 (predicted 13.9, band 10 to 17), the opposite 3
+held       private words: the word of Gemma wins: 18 of 20 (predicted 16.3, band 11 to 20), the opposite 2
+held       DeepSeek wins against Qwen: 18 of 20 (predicted 17.7, band 14 to 20), the opposite 1
+held       MiniMax wins against DeepSeek: 15 of 20 (predicted 17.0, band 13 to 20), the opposite 1
+held       gpt-4o-mini wins against MiniMax: 14 of 20 (predicted 15.2, band 11 to 19), the opposite 0
+held       gpt-4o-mini and Granite agree on one word: 0 of 20 (predicted 0.0, band 0 to 0)
+held       four models, free mixing: the word of Granite wins: 7 of 8 (predicted 7.5, band 5 to 8)
+held       four models, 80% home: all groups agree on one word: 1 of 8 (predicted 0.1, band 0 to 1)
+held       four groups of Qwen, 80% home: all groups agree on one word: 5 of 8 (predicted 7.5, band 5 to 8)
+held       Qwen at Inferact wins against Qwen at Parasail: 20 of 20 (predicted 18.9, band 15 to 20), the opposite 0
+held       Gemma at Inworld wins against Gemma at CoreWeave: 20 of 20 (predicted 19.4, band 17 to 20), the opposite 0
+
+shown      A-lean: p 0.0023
+not shown  A-fair: p 0.035
+shown      A-own: p 0.0004
+shown      B1: p 7.6e-05
+shown      B2: p 0.00052
+shown      B3: p 0.00012
+shown      D1: p 1.9e-06
+shown      D2: p 1.9e-06
+shown      B3 more than B4: p 1.7e-06
+shown      C-mixed-open more than C-mixed-home: p 0.0051
+not shown  C-same-home more than C-mixed-home: p 0.059
+
+how often a player changes its word: what the map gives for the same calls, and what it did
+  game-a-own      qwen/qwen3.8-27b                              0.099 0.094 of 9000
+  game-a-own      google/gemma-4-31b-it@primeintellect/fp8      0.055 0.054 of 9000
+  game-a-shared   qwen/qwen3.8-27b                              0.076 0.075 of 16200
+  game-a-shared   google/gemma-4-31b-it@primeintellect/fp8      0.037 0.037 of 16200
+  game-b1         qwen/qwen3.8-27b                              0.095 0.095 of 9000
+  game-b1         deepseek/deepseek-v4.1-flash-1214             0.203 0.207 of 9000
+  game-b2         deepseek/deepseek-v4.1-flash-1214             0.317 0.316 of 9000
+  game-b2         minimax/minimax-m3                            0.029 0.028 of 8991
+  game-b3         minimax/minimax-m3                            0.049 0.043 of 8993
+  game-b3         openai/gpt-4o-mini                            0.005 0.006 of 9000
+  game-b4         openai/gpt-4o-mini                            0.007 0.007 of 9000
+  game-b4         ibm-granite/granite-4.2-8b                    0.005 0.005 of 9000
+  game-c1         qwen/qwen3.8-27b                              0.144 0.121 of 23993
+  game-c1         google/gemma-4-31b-it@primeintellect/fp8      0.037 0.037 of 24000
+  game-c1         deepseek/deepseek-v4.1-flash-1214             0.283 0.271 of 23993
+  game-c1         ibm-granite/granite-4.2-8b                    0.000 0.001 of 23985
+  game-c2         qwen/qwen3.8-27b                              0.157 0.135 of 47971
+  game-d1         qwen/qwen3.8-27b                              0.076 0.074 of 9000
+  game-d1         qwen/qwen3.8-27b@inferact-vllm/nvfp4          0.029 0.026 of 9000
+  game-d2         google/gemma-4-31b-it@coreweave/fp4           0.074 0.072 of 9000
+  game-d2         google/gemma-4-31b-it@inworld/us              0.043 0.046 of 9000
