@@ -1,6 +1,6 @@
 # Experiments
 
-The short version: **a group of agents can change its own habits, but we did not see a group solve tasks better than one agent with the same budget.**
+The short version: **a group of agents can change its own habits, but we did not see a group solve tasks better than one agent with the same budget. For exact rules, two different models are a useful check for each other.**
 
 | Question | Answer | How sure |
 |---|---|---|
@@ -8,6 +8,7 @@ The short version: **a group of agents can change its own habits, but we did not
 | [2. What happens when two groups with different habits meet?](#2-two-tribes) | If they meet often, one habit takes over. If they almost never meet, both stay | Good for 20 players, 45 rounds and five word pairs |
 | [3. Why does one word win?](#3-why-one-word-wins) | Because of the word, the most stubborn model, or the provider of the model | Predicted first, then tested in 200 games. Two results are not sure |
 | [4. Do two agents that talk beat one agent?](#4-one-agent-or-two) | We did not see it | Tested in small tasks only |
+| [5. Can two models check each other?](#5-checking-each-other) | Yes, as an alarm. If two different models write the same function, it is rarely wrong. If they differ, somebody must look | Good for rules that a solver can compare. The best number comes from four texts |
 
 ## The game
 
@@ -275,3 +276,85 @@ Two agents that talk did not reliably beat one agent on the same budget. When ea
 There is a simple reason. An agent here is a rule with a memory, so one agent can play all the roles of a group, one after the other, with the same number of calls. A group can still win on time, because its members work at the same moment.
 
 The [earlier studies](https://github.com/eren23/emergence/blob/main/docs/earlier-studies.md) page has the numbers. [This note](https://github.com/eren23/emergence/blob/main/studies/g8/protocol.md) explains the reason in detail.
+
+## 5. Checking each other
+
+An AI model writes a function for you, and it looks right. How do you find out if it is wrong, when nobody has the right answer?
+
+An easy idea is to ask a second time and to look where the two answers differ. We tried this with long texts of rules, and we also tried tests that models write. Code decided what is right, and never the opinion of a model.
+
+### Two functions for the same rules
+
+Each model got 160 texts with rules, such as the late fees of a library, and wrote three functions for each text. Then we took two functions for the same text, and a solver (Z3) looked at all possible cases at once: do both always give the same price?
+
+One text says: "The late fee goes down by **3** euros if the return is at most 14 days late." Gemma took off **4** euros, in all three of its functions. GPT-6 Luna took off 3 in all three. The solver found a reader who pays 40 euros with one function and 39 with the other.
+
+**The same model repeated its mistake, and another model showed it.** This is the result for all pairs of functions of the 160 texts:
+
+<div class="viz" data-viz="agree">
+
+| Who wrote the pair, for 100 pairs | The same, and right | The same, and wrong | Different |
+|---|---|---|---|
+| gemma and gemma | 76 | 6 | 19 |
+| luna and luna | 59 | 8 | 33 |
+| gemma and luna | 59 | 1 | 41 |
+
+</div>
+
+The numbers are rounded. The orange part is the dangerous one: both functions are the same, both are wrong, and nobody sees it. With two different models, it is only about 1 in 100 pairs.
+This has a price. In 41 of 100 pairs the two functions differ, and somebody must look. The solver gives a case to look at.
+
+<details>
+<summary>The numbers, as shares</summary>
+
+| Who wrote the two functions | They are always the same | If they are the same, they are wrong |
+|---|---|---|
+| gemma and gemma | 81% | 6.9% (3.3 to 11.1) |
+| gpt-6-luna and gpt-6-luna | 67% | 11.8% (7.1 to 17.3) |
+| gemma and gpt-6-luna | 59% | 1.3% (0.1 to 3.0) |
+
+The numbers in brackets are 95% intervals. The other models and all details are in [`studies/g13`](https://github.com/eren23/emergence/tree/main/studies/g13/result.md).
+
+</details>
+
+### A failed test can be wrong too
+
+Cheap models also wrote tests for small Python tasks. **One in eight of these tests was wrong.**
+
+In one task, a password gets one point for each of these: an uppercase letter, a lowercase letter, a digit, a special character, and 8 characters or more. A model wrote this test:
+
+```python
+# one digit, one special, length>=8 -> 3 points
+result = check_password("1!abcdefg")
+assert result["score"] == 3
+```
+
+The right score is 4, because the lowercase letters count too. All 17 right programs in our data fail this test.
+
+One wrong test is enough to stop a right program, and a test file has 7 or 8 tests. On average, a file stopped 36% to 60% of the right programs. This depends on the model that wrote the tests.
+
+What helps is to ask three other models for the same program. A failed test counts only if most of their programs pass it:
+
+| Which failed tests count | Wrong programs stopped | Right programs stopped |
+|---|---|---|
+| all of them | 77% | 42% |
+| only tests that most of the other programs pass | 40% | 3% |
+
+This removes almost all false alarms, but it also misses more of the wrong programs. If a missed mistake and a false alarm cost you the same, it is the better choice only if less than about half of your programs are wrong.
+
+### What to do with this
+
+- **Do not let an agent change a program only because a test of a model fails.** Look at the test first.
+- **If you can compare two functions exactly, let two different models write them.** Then look at the cases where they differ.
+
+### What we are not sure of
+
+- The pairs of two different models that are the same and wrong come from only 4 of the 160 texts, and we made this comparison after the run. The real number can be two or three times as large.
+- Two different models also differ more often, and a pair that differs hides no mistake. This explains a part of the gain, but not all of it.
+- In a test with Python programs and no solver, a second model was not clearly better than a second try of the same model.
+- We did not show that this saves money. "Use a cheap model first, and an expensive one if a cheap program fails a test" was not clearly better than to pick the tasks for the expensive model at random.
+- A team of models did not write more right functions than the best model alone with the same number of calls.
+- The rule texts come from templates. The Python tasks are hard: in each of them, a cheap model had already failed. So these are not the numbers of normal work.
+
+Other people work on this too: [CodeT](https://arxiv.org/abs/2207.10397) lets programs and tests vote for each other, and [this paper](https://arxiv.org/abs/2511.09008) checks rules with a solver.
+Our data is in [`studies/g12`](https://github.com/eren23/emergence/tree/main/studies/g12) (tests), [`studies/g13`](https://github.com/eren23/emergence/tree/main/studies/g13) (rules) and [`studies/g14`](https://github.com/eren23/emergence/tree/main/studies/g14) (programs with no solver).

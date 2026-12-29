@@ -37,7 +37,7 @@ import meter
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = Path('.lean-cut.json')  # relative to ROOT, like the group names
-GROUPS = ['lab', 'lab_plane', 'studies/g7', 'studies/g8', 'studies/g9', 'studies/g10', 'measure', 'experiments', 'examples', 'tests', 'tests_plane']
+GROUPS = ['lab', 'lab_plane', 'studies/g7', 'studies/g8', 'studies/g9', 'studies/g10', 'studies/g12', 'studies/g13', 'studies/g14', 'measure', 'experiments', 'examples', 'tests', 'tests_plane']
 LINT = ['lab', 'lab_plane', 'studies', 'measure', 'experiments', 'examples', 'tests', 'tests_plane', 'tools']
 FROZEN = ['studies/g7', 'experiments/g5_contrasts.py']  # excluded in pyproject.toml, so only an explicit path lints them
 RUN = '.venv/bin/python tools/gate.py'

@@ -19,6 +19,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -264,8 +265,8 @@ def line(key, cell, raw):
             'reasoning': (usage.get('completion_tokens_details') or {}).get('reasoning_tokens') or 0, 'cost': usage.get('cost') or 0}
 
 
-async def measure(folder, todo, stop, call):
-    """Make the calls {model: {id: cell}}, WIDTH at one time for each model. A model that gives 20 errors ends, or 12 before its first
+async def measure(folder, todo, stop, call, line=line):
+    """Make the calls {model: {id: cell}}, WIDTH at one time for each model. line makes the row of a reply. A model that gives 20 errors ends, or 12 before its first
     reply. The others go on. Return {model: the reason}, and with the name all the reason why no more call is allowed."""
     total, done, halt, ends, alive = [spent(folder)], [0], asyncio.Event(), {}, set()
 
@@ -310,12 +311,12 @@ async def measure(folder, todo, stop, call):
     return ends
 
 
-async def passes(folder, todo, stop, call, left):
+async def passes(folder, todo, stop, call, left, line=line):
     """Measure up to PASSES times. A call with no row gets a new chance, but not at an endpoint that never replied. left gives the cells
     of a model that have no row."""
     ends = {}
     for _ in range(PASSES):
-        now = await measure(folder, todo, stop, call)
+        now = await measure(folder, todo, stop, call, line)
         ends.update(now)
         todo = {model: rest for model in todo if rows(folder, model) and (rest := left(model))}
         if 'all' in now or not todo:
@@ -325,9 +326,32 @@ async def passes(folder, todo, stop, call, left):
     return ends
 
 
-def client():
+def code(reply, role):
+    """The Python code of a reply: the first fenced block that has the function, or else the text from the first line of code. '' if the function is not there."""
+    blocks = re.findall(r'```[ \t]*\w*[ \t]*\n(.*?)(?:```|\Z)', reply, re.S)
+    blocks += [reply[start.start():].split('```')[0] for start in re.finditer(r'^(?:import \w|from \w+ import |def |class \w+[:(]|@\w)', reply, re.M)][:1]
+    return next((block for block in blocks if re.search(rf'^def {role}\(', block, re.M)), '')
+
+
+def ask(folder, models, cells, stop, call, line):
+    """Make the calls of cells {id: cell} for each model that have no row. Print one line for each model with missing calls. True if no call is missing."""
+    def left(model):
+        done = {row['id'] for row in rows(folder, model)}
+        return {key: cell for key, cell in cells.items() if key not in done}
+    ends = asyncio.run(passes(folder, {model: left(model) for model in models}, stop, call, left, line))
+    missing = {model: len(left(model)) for model in models}
+    print(f'{sum(not count for count in missing.values())} of {len(missing)} models are complete, {spent(folder):.3f} USD in total')
+    for model, count in missing.items():
+        if count:
+            print(f"  {model}: {count} calls missing. {ends.get(model, '')[:200]}")
+    if 'all' in ends:
+        print(f"STOP: {ends['all']}")
+    return not any(missing.values())
+
+
+def client(timeout=30):
     from openai import AsyncOpenAI
-    return AsyncOpenAI(base_url=os.environ.get('G10_URL', 'https://openrouter.ai/api/v1'), api_key=os.environ['OPENROUTER_API_KEY'], max_retries=0, timeout=30)
+    return AsyncOpenAI(base_url=os.environ.get('G10_URL', 'https://openrouter.ai/api/v1'), api_key=os.environ['OPENROUTER_API_KEY'], max_retries=0, timeout=timeout)
 
 
 async def lab_path():
@@ -353,10 +377,10 @@ def verdict(status, body):
     return 'stop' if status in (401, 402) or (status == 403 and source) else 'refused'  # A 403 with a limit_source is a spent budget. Any other 403 comes from one provider.
 
 
-def live():
-    """The function that makes a call at OpenRouter, OPEN calls at one time. The key comes from OPENROUTER_API_KEY."""
+def live(request=request, timeout=30):
+    """The function that makes a call at OpenRouter, OPEN calls at one time. request gives the arguments of a call, and timeout its seconds. The key comes from OPENROUTER_API_KEY."""
     from openai import APIConnectionError, APIStatusError
-    connection, gate = client(), asyncio.Semaphore(OPEN)
+    connection, gate = client(timeout), asyncio.Semaphore(OPEN)
 
     async def call(model, cell):
         for attempt in itertools.count(1):

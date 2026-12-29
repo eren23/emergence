@@ -1,0 +1,74 @@
+== 1 of 3: eight models read 36 texts, and the rules pick four
+8 of 8 models are complete, 0.195 USD in total
+instruction "direct":
+haiku-5.5              36 replies, right  39%, clear  97%, cut  0%, reasoning  0%,   659 tokens, 0.466 USD for 1,000, at Anthropic
+gpt-6-luna             36 replies, right  64%, clear 100%, cut  0%, reasoning  0%,   349 tokens, 0.304 USD for 1,000, at OpenAI
+gemma4-31b             36 replies, right  86%, clear  94%, cut  3%, reasoning  0%,   885 tokens, 0.165 USD for 1,000, at PrimeIntellect
+deepseek-v4.1-flash    36 replies, right  47%, clear 100%, cut  0%, reasoning  0%,   422 tokens, 0.142 USD for 1,000, at Pareto Inference
+qwen4-35b              36 replies, right  39%, clear  92%, cut  0%, reasoning  0%,   594 tokens, 0.111 USD for 1,000, at Venice
+hy4.1-flash            36 replies, right  47%, clear  97%, cut  0%, reasoning  0%,   351 tokens, 0.088 USD for 1,000, at Tencent
+nemotron-3.5           36 replies, right   3%, clear  50%, cut 25%, reasoning  0%,  1595 tokens, 0.309 USD for 1,000, at CoreWeave   does not fit
+inkling-2-mini         36 replies, right  33%, clear  33%, cut 67%, reasoning  0%,  3634 tokens, 0.932 USD for 1,000, at PrimeIntellect   does not fit
+instruction "steps":
+haiku-5.5              36 replies, right  44%, clear  94%, cut  0%, reasoning  0%,  1049 tokens, 0.660 USD for 1,000, at Anthropic
+gpt-6-luna             36 replies, right  83%, clear 100%, cut  0%, reasoning  0%,   548 tokens, 0.404 USD for 1,000, at OpenAI
+gemma4-31b             36 replies, right  89%, clear  94%, cut  0%, reasoning  0%,   806 tokens, 0.158 USD for 1,000, at PrimeIntellect
+deepseek-v4.1-flash    36 replies, right  64%, clear 100%, cut  0%, reasoning  0%,   722 tokens, 0.190 USD for 1,000, at Pareto Inference
+qwen4-35b              36 replies, right  31%, clear  97%, cut  0%, reasoning  0%,   841 tokens, 0.148 USD for 1,000, at Venice
+hy4.1-flash            36 replies, right  58%, clear 100%, cut  0%, reasoning  0%,   533 tokens, 0.114 USD for 1,000, at Tencent
+nemotron-3.5           36 replies, right   8%, clear  75%, cut 17%, reasoning  0%,  1354 tokens, 0.272 USD for 1,000, at CoreWeave   does not fit
+inkling-2-mini         36 replies, right  28%, clear  28%, cut 72%, reasoning  0%,  3687 tokens, 0.940 USD for 1,000, at PrimeIntellect   does not fit
+The study: gemma4-31b, gpt-6-luna, deepseek-v4.1-flash, hy4.1-flash, instruction "steps", levels 3 to 6 with 40 texts each, 65% right, the best model 83%, about 1.05 USD in total
+== 2 of 3: four models read the texts of the study
+4 of 4 models are complete, 0.417 USD in total
+gemma4-31b            480 replies, right  83%, clear  96%, cut  1%, reasoning  0%,   950 tokens, 0.158 USD for 1,000, at PrimeIntellect
+gpt-6-luna            480 replies, right  70%, clear  99%, cut  0%, reasoning  0%,   620 tokens, 0.398 USD for 1,000, at OpenAI
+deepseek-v4.1-flash   480 replies, right  61%, clear 100%, cut  0%, reasoning  0%,   814 tokens, 0.208 USD for 1,000, at Pareto Inference
+hy4.1-flash           480 replies, right  44%, clear  99%, cut  0%, reasoning  0%,   615 tokens, 0.104 USD for 1,000, at Tencent
+== 3 of 3: cases where two readings differ
+4 of 4 models are complete, 0.195 USD in total
+
+0 readings and 0 cases missing
+160 texts, 306 cases
+
+right readings           level 3   level 4   level 5   level 6     all   cases right   no number
+gemma4-31b                   81%       89%       78%       84%     83%           64%          1%
+gpt-6-luna                   83%       71%       68%       57%     70%           19%          0%
+deepseek-v4.1-flash          70%       57%       61%       55%     61%           62%          0%
+hy4.1-flash                  57%       48%       38%       33%     44%           37%          0%
+
+The questions of README.md. 67 texts count for the first one:
+  YES  Two wrong readings are the same reading more often if one model wrote both: +23.4 points, 95% interval +16.9 to +30.3, p = 0.0002
+  no   The best three calls to different models give more right rules than the best three calls to one model: -3.3 points, 95% interval -8.6 to +2.6, p = 0.8840
+  no   The best two readings with one settled case give more right rules than the best vote of three readings: +0.9 points, 95% interval -1.6 to +4.1, p = 0.2247
+
+The best models for each way, on texts that did not choose them
+                           right  wrong, no sign  USD for 1,000 texts  mean of all teams: right  wrong, no sign
+one reading                82.8%           13.4%                 0.16                     64.4%           34.0%   gemma4-31b
+vote, three models         83.4%            0.1%                 0.76                     77.7%            0.2%   gemma4-31b, gpt-6-luna, deepseek-v4.1-flash
+settle, three models       84.7%            0.8%                 0.61                     71.7%            1.6%   gemma4-31b, gpt-6-luna, deepseek-v4.1-flash
+vote, one model            87.1%            3.9%                 0.48                     68.6%            3.4%   gemma4-31b
+settle, one model          87.6%            5.7%                 0.34                     67.6%            8.1%   gemma4-31b
+
+The cases where some readings differ: right with the own function, and right if worked out in words
+  gemma4-31b               87%   64%   +23 points, 95% interval +16 to +29
+  gpt-6-luna               78%   19%   +59 points, 95% interval +53 to +65
+  deepseek-v4.1-flash      73%   62%   +10 points, 95% interval +4 to +16
+  hy4.1-flash              60%   37%   +23 points, 95% interval +16 to +29
+
+Two readings that Z3 proves equal: how often, and how often they are wrong
+  gemma4-31b            gemma4-31b               81%    6.9%   95% interval 3.3% to 11.1%, 15 texts
+  gemma4-31b            gpt-6-luna               59%    1.3%   95% interval 0.1% to 3.0%, 4 texts
+  gemma4-31b            deepseek-v4.1-flash      52%    1.3%   95% interval 0.4% to 2.6%, 6 texts
+  gemma4-31b            hy4.1-flash              38%    2.2%   95% interval 0.2% to 5.2%, 4 texts
+  gpt-6-luna            gpt-6-luna               67%   11.8%   95% interval 7.1% to 17.3%, 24 texts
+  gpt-6-luna            deepseek-v4.1-flash      49%    5.4%   95% interval 2.7% to 8.9%, 18 texts
+  gpt-6-luna            hy4.1-flash              36%    6.5%   95% interval 2.6% to 11.6%, 13 texts
+  deepseek-v4.1-flash   deepseek-v4.1-flash      52%   14.3%   95% interval 9.2% to 20.2%, 30 texts
+  deepseek-v4.1-flash   hy4.1-flash              31%    7.4%   95% interval 3.6% to 12.3%, 16 texts
+  hy4.1-flash           hy4.1-flash              39%   29.3%   95% interval 21.0% to 38.6%, 43 texts
+
+The same for the best model and another one, if the other one repeated a mistake as often as the best model does itself
+  gemma4-31b + gpt-6-luna: 5.3%, and really 1.3%. The best model two times: 6.9%
+  gemma4-31b + deepseek-v4.1-flash: 8.2%, and really 1.3%. The best model two times: 6.9%
+  gemma4-31b + hy4.1-flash: 14.0%, and really 2.2%. The best model two times: 6.9%

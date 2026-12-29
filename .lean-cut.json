@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28",
- "reason": "Study G10: the word map, the simulator, the game files, the verdicts and the saved games",
- "rules": "29ed73e22ccf0d98",
+ "date": "2026-12-29",
+ "reason": "add the studies G12, G13 and G14, and a section about them on the site",
+ "rules": "f17fbfcb488a09c7",
  "groups": {
   "lab": {
    "files": 11,
@@ -40,9 +40,30 @@
   },
   "studies/g10": {
    "files": 4,
-   "lines": 1254,
-   "branches": 561,
-   "bytes": 77485,
+   "lines": 1274,
+   "branches": 573,
+   "bytes": 78967,
+   "suppressions": 0
+  },
+  "studies/g12": {
+   "files": 5,
+   "lines": 586,
+   "branches": 284,
+   "bytes": 36032,
+   "suppressions": 1
+  },
+  "studies/g13": {
+   "files": 6,
+   "lines": 869,
+   "branches": 467,
+   "bytes": 57479,
+   "suppressions": 1
+  },
+  "studies/g14": {
+   "files": 3,
+   "lines": 398,
+   "branches": 149,
+   "bytes": 28301,
    "suppressions": 0
   },
   "measure": {
@@ -67,11 +88,11 @@
    "suppressions": 0
   },
   "tests [tests]": {
-   "files": 15,
-   "lines": 6116,
-   "branches": 1280,
-   "bytes": 426581,
-   "suppressions": 0
+   "files": 18,
+   "lines": 6545,
+   "branches": 1434,
+   "bytes": 456669,
+   "suppressions": 1
   },
   "tests_plane [tests]": {
    "files": 11,

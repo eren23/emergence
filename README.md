@@ -17,6 +17,7 @@ It needs the package extra `plane` (the SDK of the kernel) and a dedicated Linux
 The profiles `microvm` (E2B) and `k8s-kata` give each sandbox its own microVM and kernel (`measure/README.md`).
 Inspect data and cache files stay under `RUN_FOLDER/inspect`.
 
+The [documentation site](https://eren23.github.io/emergence/) explains the lab and its [experiments](https://eren23.github.io/emergence/experiments.html) in plain words.
 Start with `docs/walkthrough.md` for a reading order, one record, and one change exercise.
 Study G7 has its records in this repository. `python3.12 studies/g7/reproduce.py` plays its main study again from the recorded replies and computes the critical mass of each run, in a few seconds and with no key ([`studies/g7/README.md`](studies/g7/README.md#check-the-results)).
 The studies before it found no general gain of a group over one agent ([`docs/earlier-studies.md`](docs/earlier-studies.md)).
@@ -325,6 +326,9 @@ Each object has `"schema": 1`. A later lab can add fields to schema 1. A changed
 | `studies/g8/` | Study G8, the design of a fair test of cooperation, with its simulation and the reason that it did not run |
 | `studies/g9/` | Study G9, two tribes of two models: the design and the predictions, fixed before the run, and the result (`result.md`) |
 | `studies/g10/` | Study G10, why one word wins: the word map of 12 models, a simulator that starts from it, 200 games with their predictions, and the result (`result.md`) |
+| `studies/g12/` | Study G12, who should test the code: four models write tests for programs that pass the visible tests and are still wrong |
+| `studies/g13/` | Study G13, who reads the rules right: four models turn written rules into functions, and the solver Z3 finds a case where two functions differ |
+| `studies/g14/` | Study G14, when is a second opinion worth it: two cheap models write the same program, and an expensive model works only if the two differ |
 | `site/` | The documentation site. `tests/test_site.py` writes the numbers of its pictures from the study data |
 | `lab_plane/`, `tests_plane/`, `deploy/plane/` | The driver of the profile `plane`, its tests and its image |
 | `tests/` | Contract, driver, selection, command, study G7 and isolation tests |
