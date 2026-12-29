@@ -1,0 +1,14 @@
+# Two models write the same function, a solver compares the functions, and a stronger model decides if they differ (two_writers.py).
+# Build the image with the solver first: docker build -t emergence-g13:1 studies/g13
+name = "two_writers"
+model = "openrouter/google/gemma-4-31b-it"   # writer_a, and in same_model also writer_b
+models = {luna = "openrouter/openai/gpt-6-luna", sonnet = "openrouter/anthropic/claude-sonnet-5"}  # The lab turns reasoning off, and not each model permits that.
+task_modules = ["two_writers"]
+tasks = ["two_writers"]
+arrangements = ["two_writers:team", "two_writers:same_model"]
+repeats = 1
+calls = 3        # one for each writer, and one for the judge
+tokens = 30000
+messages = 0     # Only the built-in arrangement "cooperative" reads it.
+run_seconds = 60
+image = "emergence-g13:1"

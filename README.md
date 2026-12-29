@@ -17,7 +17,7 @@ It needs the package extra `plane` (the SDK of the kernel) and a dedicated Linux
 The profiles `microvm` (E2B) and `k8s-kata` give each sandbox its own microVM and kernel (`measure/README.md`).
 Inspect data and cache files stay under `RUN_FOLDER/inspect`.
 
-The [documentation site](https://eren23.github.io/emergence/) explains the lab and its [experiments](https://eren23.github.io/emergence/experiments.html) in plain words.
+The [documentation site](https://eren23.github.io/emergence/) has the [architecture](https://eren23.github.io/emergence/architecture.html), a guide for your own experiments, and the [result of each experiment](https://eren23.github.io/emergence/experiments.html).
 Start with `docs/walkthrough.md` for a reading order, one record, and one change exercise.
 Study G7 has its records in this repository. `python3.12 studies/g7/reproduce.py` plays its main study again from the recorded replies and computes the critical mass of each run, in a few seconds and with no key ([`studies/g7/README.md`](studies/g7/README.md#check-the-results)).
 The studies before it found no general gain of a group over one agent ([`docs/earlier-studies.md`](docs/earlier-studies.md)).
@@ -258,7 +258,7 @@ Raised step functions produce a `Fault` row with a traceback of at most 2,000 by
 |---|---|
 | `scored` | The hidden scorer judged the selected answer. Quality is 0 or 1. |
 | `format` | No agent gave an answer that passes the public checks. |
-| `budget` | An agent reached its token or call allowance. |
+| `budget` | An agent asked for more calls or tokens than it had left. |
 | `platform` | The sandbox, model provider, driver, or hidden scorer failed. |
 
 Trials with two agents can return two answers.
@@ -321,6 +321,7 @@ Each object has `"schema": 1`. A later lab can add fields to schema 1. A changed
 | `docs/kernel-driver.md` | The design of the profile `plane` |
 | `experiments/smoke.toml`, `experiments/naming.py` | The demo: the naming game of study G7 with 4 players and the stub model. `naming.py` loads the task module of the study. Run `python -m lab run experiments/smoke.toml --profile local`. |
 | `examples/external/` | An experiment file and a task module of another project ("Use from another project") |
+| `examples/two_writers/` | A team of different models: two write the same function, the solver Z3 compares the functions, and a stronger model decides if they differ |
 | `experiments/g5_contrasts.py` | The analysis of study G5. The bootstrap over tasks of study G7 (`studies/g7/analysis.py`) comes from it. |
 | `studies/g7/` | Study G7, a committed minority tips a naming convention: the hub and its players, the policy probe, the simulation, the dry plan, the pair screen and the analysis, the post-hoc checks, the protocol and the experiment files of the pilot and the main study. `studies/g7/README.md` has the design and the steps, and `docs/study-report-g7.md` has the result. |
 | `studies/g8/` | Study G8, the design of a fair test of cooperation, with its simulation and the reason that it did not run |

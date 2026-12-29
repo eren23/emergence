@@ -1,8 +1,8 @@
 # Summary
 
-[What it is](index.md)
+[Introduction](index.md)
 
-- [Try it](try-it.md)
-- [How it works](how-it-works.md)
+- [Getting started](try-it.md)
 - [Write your own experiment](your-own.md)
+- [Architecture](architecture.md)
 - [Experiments](experiments.md)

@@ -6,7 +6,7 @@ The family name is the module name. Only the field `task` of a row enters the sa
 ROWS = [
     {'id': 'my_tasks-1', 'family': 'my_tasks',
      'prompt': 'Count the words of the text in task.json. The tool counts them. Return only the JSON object {"task_id": ID, "words": N}.',
-     'task': {'id': 'my_tasks-1', 'text': 'The lab runs each agent in a sandbox with no network.'},
+     'task': {'id': 'my_tasks-1', 'text': 'The lab runs each command in a sandbox with no network.'},
      'expected': {'words': 11}},
     {'id': 'my_tasks-2', 'family': 'my_tasks',
      'prompt': 'Count the words of the text in task.json. The tool counts them. Return only the JSON object {"task_id": ID, "words": N}.',
