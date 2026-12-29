@@ -285,15 +285,15 @@ An easy idea is to ask a second time and to look where the two answers differ. W
 
 ### Two functions for the same rules
 
-Each model got 160 texts with rules, such as the late fees of a library, and wrote a function for each text. Then a solver (Z3) looked at all possible cases at once: do two functions always give the same price?
+Each model got 160 texts with rules, such as the late fees of a library, and wrote three functions for each text. Then we took two functions for the same text, and a solver (Z3) looked at all possible cases at once: do both always give the same price?
 
-One text says: "The late fee goes down by **3** euros if the return is at most 14 days late." Gemma took off **4** euros. We asked it three times, and it took off 4 each time. GPT-6 Luna took off 3 each time. The solver found a reader who pays 40 euros with one function and 39 with the other.
+One text says: "The late fee goes down by **3** euros if the return is at most 14 days late." Gemma took off **4** euros, in all three of its functions. GPT-6 Luna took off 3 in all three. The solver found a reader who pays 40 euros with one function and 39 with the other.
 
-**The same model repeated its mistake, and another model showed it.** This is what happened over all texts:
+**The same model repeated its mistake, and another model showed it.** This is the result for all pairs of functions of the 160 texts:
 
 <div class="viz" data-viz="agree">
 
-| Two functions, for 100 rule texts | The same, and right | The same, and wrong | Different |
+| Who wrote the pair, for 100 pairs | The same, and right | The same, and wrong | Different |
 |---|---|---|---|
 | gemma and gemma | 76 | 6 | 19 |
 | luna and luna | 59 | 8 | 33 |
@@ -301,8 +301,8 @@ One text says: "The late fee goes down by **3** euros if the return is at most 1
 
 </div>
 
-The orange part is the dangerous one: both functions are the same, both are wrong, and nobody sees it. With two different models, it is only about 1 in 100.
-This has a price. In 41 of 100 texts the two models differ, and somebody must look. The solver gives a case to look at.
+The numbers are rounded. The orange part is the dangerous one: both functions are the same, both are wrong, and nobody sees it. With two different models, it is only about 1 in 100 pairs.
+This has a price. In 41 of 100 pairs the two functions differ, and somebody must look. The solver gives a case to look at.
 
 <details>
 <summary>The numbers, as shares</summary>
@@ -331,7 +331,7 @@ assert result["score"] == 3
 
 The right score is 4, because the lowercase letters count too. All 17 right programs in our data fail this test.
 
-A test file has 7 or 8 tests, so one wrong test is enough to stop a right program. One file stopped 36% to 60% of the right programs, and this depends on the model that wrote the tests.
+One wrong test is enough to stop a right program, and a test file has 7 or 8 tests. On average, a file stopped 36% to 60% of the right programs. This depends on the model that wrote the tests.
 
 What helps is to ask three other models for the same program. A failed test counts only if most of their programs pass it:
 
@@ -340,7 +340,7 @@ What helps is to ask three other models for the same program. A failed test coun
 | all of them | 77% | 42% |
 | only tests that most of the other programs pass | 40% | 3% |
 
-This removes almost all false alarms, but it also misses more of the wrong programs. It is the better choice only if less than about half of your programs are wrong.
+This removes almost all false alarms, but it also misses more of the wrong programs. If a missed mistake and a false alarm cost you the same, it is the better choice only if less than about half of your programs are wrong.
 
 ### What to do with this
 
@@ -349,8 +349,8 @@ This removes almost all false alarms, but it also misses more of the wrong progr
 
 ### What we are not sure of
 
-- With two different models, the wrong functions come from only 4 of the 160 texts, and we made this comparison after the run. The real number can be two or three times as large.
-- Two different models also differ more often, and this alone hides fewer mistakes. It explains a part of the gain, but not all of it.
+- The pairs of two different models that are the same and wrong come from only 4 of the 160 texts, and we made this comparison after the run. The real number can be two or three times as large.
+- Two different models also differ more often, and a pair that differs hides no mistake. This explains a part of the gain, but not all of it.
 - In a test with Python programs and no solver, a second model was not clearly better than a second try of the same model.
 - We did not show that this saves money. "Use a cheap model first, and an expensive one if a cheap program fails a test" was not clearly better than to pick the tasks for the expensive model at random.
 - A team of models did not write more right functions than the best model alone with the same number of calls.

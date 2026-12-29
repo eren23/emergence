@@ -243,8 +243,8 @@
     },
     agree(root) {
       const parts = { right: ['two', 'the same, and right'], wrong: ['B', 'the same, and wrong. Nobody sees it'], differ: ['open', 'different. Somebody must look'] };
-      const tip = tips(root), svg = add(root, 'svg', { viewBox: '0 0 640 150', role: 'group', 'aria-label': 'Two functions for each of 100 rule texts' });
-      add(svg, 'text', { x: 0, y: 14 }, 'Two functions for each rule text. Of 100 texts:');
+      const tip = tips(root), svg = add(root, 'svg', { viewBox: '0 0 640 150', role: 'group', 'aria-label': 'Pairs of functions for the same rule text, for 100 pairs' });
+      add(svg, 'text', { x: 0, y: 14 }, 'Two functions for the same rule text. Of 100 pairs:');
       LAB.agree.forEach(({ who, ...row }, line) => {
         let x = 172;
         const y = 26 + line * 41;

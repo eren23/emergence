@@ -162,7 +162,7 @@ class SiteTests(unittest.TestCase):
         for who, equal, wrong in same_function():
             self.assertIn(f'| {who} | {equal - wrong:.0f} | {wrong:.0f} | {100 - equal:.0f} |', page)
             self.assertIn(f"| {who.replace('luna', 'gpt-6-luna')} | {equal:.0f}% | {100 * wrong / equal:.1f}% (", page)
-        self.assertIn(f'In {100 - same_function()[2][1]:.0f} of 100 texts the two models differ', page)
+        self.assertIn(f'In {100 - same_function()[2][1]:.0f} of 100 pairs the two functions differ', page)
         grades = {name: json.loads(lzma.open(ROOT / f'studies/g12/data/{name}.json.xz').read()) for name in ('grades', 'witness')}
         tests = [passed for files in grades['grades'].values() for own in files.values() for passed in own['reference'].values()]
         self.assertEqual(round(len(tests) / tests.count(False)), 8)
