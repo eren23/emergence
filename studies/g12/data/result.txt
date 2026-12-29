@@ -1,0 +1,65 @@
+0 calls missing
+136 tasks, 1108 programs that pass the visible tests
+
+tester               tests in a file  wrong tests  bugs caught  right programs rejected  files with no test
+gemma4-31b                       7.3           9%          42%                      36%                  1%
+gpt-oss-120b                     7.4          16%          36%                      60%                  1%
+deepseek-v4-flash                8.0          12%          42%                      52%                  0%
+qwen36-35b                       8.3          13%          31%                      50%                  0%
+
+Bugs caught by one test file (line: wrote the program, column: wrote the tests)
+                              gemma4-31b        gpt-oss-120b   deepseek-v4-flash          qwen36-35b
+gemma4-31b                          31%*                24%                 33%                 26% 
+gpt-oss-120b                        44%                 36%*                42%                 31% 
+deepseek-v4-flash                   44%                 41%                 42%*                32% 
+qwen36-35b                          50%                 42%                 51%                 34%*
+
+Of the bugs that a hunt of the author missed: the share that an audit of the tester catches (line: wrote the program, column: wrote the tests)
+                              gemma4-31b        gpt-oss-120b   deepseek-v4-flash          qwen36-35b
+gemma4-31b                          13%*                13%                 17%                 15% 
+gpt-oss-120b                        34%                 21%*                35%                 27% 
+deepseek-v4-flash                   26%                 24%                 25%*                16% 
+qwen36-35b                          42%                 34%                 46%                 27%*
+
+Wrong tests that the wrong program passes: the same wrong idea two times (line: wrote the program, column: wrote the tests)
+                              gemma4-31b        gpt-oss-120b   deepseek-v4-flash          qwen36-35b
+gemma4-31b                           8%*                 7%                 12%                  6% 
+gpt-oss-120b                        10%                  9%*                 6%                  5% 
+deepseek-v4-flash                    3%                  8%                  8%*                 7% 
+qwen36-35b                           4%                  7%                  5%                  9%*
+
+The questions of README.md:
+  no   A model misses its own bugs more than the bugs of others in the same task: +2.4 points, 95% interval -1.1 to +6.0, p = 0.0780
+  YES  Of the bugs that the author missed, another model finds more than the author with a second file: +6.1 points, 95% interval +2.2 to +10.2, p = 0.0012
+  no   A wrong test and a wrong program agree more often if one model wrote both: -0.2 points, 95% interval -3.3 to +2.9, p = 0.5389
+  A model misses its own bugs more than others do, in all tasks: +2.7 points. This also holds the tasks that are hard for the model.
+
+The balance of two test files: bugs caught minus right programs rejected, on tasks that did not choose the pair
+  gemma4-31b (hunt) and gemma4-31b (hunt)                       2.2%
+  gemma4-31b (hunt) and gpt-oss-120b (audit)                   -7.8%
+Two models against one: -10.0 points. Part 2 (real teams): NO-GO
+
+== The check with witnesses
+The four models of part 1, where I found the effect: 655 wrong and 941 right runs in 111 tasks
+  no witness                               wrong rejected  69%   right rejected  45%   balance +23.6
+  three programs of the author             wrong rejected  11%   right rejected   1%   balance +10.0
+  three programs of three other models     wrong rejected  25%   right rejected   3%   balance +21.9
+  YES other models against three programs of the author: +12.0 points, 95% interval +7.7 to +16.8, p = 0.0002
+  no  other models against no witness: -1.7 points, 95% interval -9.4 to +6.2, p = 0.6571
+    deepseek-v4-flash   none: 71% / 47%   own: 14% / 1%   others: 33% / 2%
+    gemma4-31b          none: 63% / 48%   own: 4% / 0%   others: 10% / 2%
+    gpt-oss-120b        none: 71% / 44%   own: 8% / 1%   others: 28% / 3%
+    qwen36-35b          none: 71% / 43%   own: 21% / 1%   others: 30% / 4%
+Four new authors, with the same tasks and test files: 472 wrong and 564 right runs in 97 tasks
+  no witness                               wrong rejected  77%   right rejected  42%   balance +35.3
+  three programs of the author             wrong rejected   7%   right rejected   1%   balance  +5.9
+  three programs of three other models     wrong rejected  40%   right rejected   3%   balance +37.3
+  YES other models against three programs of the author: +31.4 points, 95% interval +23.3 to +39.5, p = 0.0002
+  no  other models against no witness: +2.0 points, 95% interval -6.1 to +10.0, p = 0.2864
+    deepseek-v4-pro     none: 73% / 45%   own: 8% / 1%   others: 20% / 2%
+    gpt-oss-20b         none: 71% / 39%   own: 13% / 2%   others: 36% / 3%
+    llama4-maverick     none: 81% / 39%   own: 2% / 0%   others: 52% / 6%
+    mistral-small-32    none: 90% / 36%   own: 1% / 0%   others: 70% / 1%
+The same strength on both sides: two models judge their own programs and the programs of each other
+  all eight models                         +23.1 points, 95% interval +17.0 to +29.1, p = 0.0010
+  without the two models with many copies  +13.3 points, 95% interval +8.9 to +18.2, p = 0.0010

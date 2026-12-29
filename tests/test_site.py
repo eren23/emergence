@@ -1,12 +1,14 @@
-"""The numbers of the pictures on the documentation site (site/data.js). They come from the published records of the studies G7, G9 and G10.
+"""The numbers of the pictures on the documentation site (site/data.js). They come from the published records of the studies G7, G9, G10, G12 and G13.
 
     python tests/test_site.py     writes site/data.js
 """
 import importlib
 import importlib.util
 import json
+import lzma
 import math
 import re
+import statistics
 import sys
 import unittest
 from collections import Counter, defaultdict
@@ -14,13 +16,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / 'site/data.js'
-sys.path[:0] = [str(ROOT), str(ROOT / 'studies/g9')]
+sys.path[:0] = [str(ROOT), str(ROOT / 'studies/g9'), str(ROOT / 'studies/g12'), str(ROOT / 'studies/g13')]
 posthoc = importlib.import_module('posthoc')
 study, tribes = posthoc.study, posthoc.tribes
 naming, simulate = tribes.naming, study.simulate
 SPEC = importlib.util.spec_from_file_location('study_g10', ROOT / 'studies/g10/study.py')  # G9 has a module with the name study too.
 g10 = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(g10)
+witness, agree = importlib.import_module('witness'), importlib.import_module('agree')
 SIZES = {20: 'main', 50: 'n50', 100: 'n100', 200: 'n200'}  # The run of study G7 for each group size.
 
 
@@ -52,6 +55,7 @@ def data():
         'pull': [{'words': pair, 'chance': [pulled(g10.player(model, 2), g10.PAIRS.index(pair)) for model in (GEMMA, g10.QWEN)]} for pair in g10.worlds.LISTS['lean'][0]],
         'games': expected(),
         'groups': four_groups(),
+        'agree': [{'who': who, 'right': round(equal - wrong, 1), 'wrong': round(wrong, 1), 'differ': round(100 - equal, 1)} for who, equal, wrong in same_function()],
         'curve': [{'n': n, 'points': [[c, sum(group), len(group)] for c, group in sorted(groups(g7, run).items())]} for n, run in SIZES.items()],
     }
 
@@ -105,6 +109,16 @@ def expected():
     return [[name, known[name]['games'], known[name]['mean'], *known[name]['band'], counts[name][0] if g10.COUNTS[name][0] in files else None] for name in g10.COUNTS]
 
 
+def same_function():
+    """For two functions of one model or of two models of G13: [the models, in how many of 100 texts they are the same, and in how many they are the same and wrong]."""
+    rows = json.loads(lzma.open(ROOT / 'studies/g13/data/classes.json.xz').read()).values()
+    texts, found = [agree.read_result.Text({name: list(own.values()) for name, own in row['class'].items()}, [], {}) for row in rows], []
+    for who, one, two in (('gemma and gemma', 'gemma4-31b', 'gemma4-31b'), ('luna and luna', 'gpt-6-luna', 'gpt-6-luna'), ('gemma and luna', 'gemma4-31b', 'gpt-6-luna')):
+        wrong, equal, _ = (100 * statistics.fmean(column) for column in zip(*agree.pairs(texts, one, two), strict=True))
+        found.append([who, equal, wrong])
+    return found
+
+
 def groups(records, run):
     """For each count of stubborn players of a run, if each group changed its word."""
     found = {}
@@ -141,6 +155,24 @@ class SiteTests(unittest.TestCase):
         for name, *shares in moved:
             model = GEMMA if name == 'gemma' else g10.QWEN if name == 'qwen' else next(model for model in g10.load() if name in model)
             self.assertEqual([f'{100 * chance:.0f}' for chance in g10.gives_in(g10.player(model, 2))[1:3]], shares, name)
+
+    def test_site_the_checks_of_the_page_show_the_published_records(self):
+        """Fault: the page shows other numbers than the studies G12 and G13. Witness: the saved grades. Verdict: each number of the tables and of the password example is what the records give."""
+        page = (ROOT / 'site/src/experiments.md').read_text().split('## 5. ')[1]
+        for who, equal, wrong in same_function():
+            self.assertIn(f'| {who} | {equal - wrong:.0f} | {wrong:.0f} | {100 - equal:.0f} |', page)
+            self.assertIn(f"| {who.replace('luna', 'gpt-6-luna')} | {equal:.0f}% | {100 * wrong / equal:.1f}% (", page)
+        self.assertIn(f'In {100 - same_function()[2][1]:.0f} of 100 texts the two models differ', page)
+        grades = {name: json.loads(lzma.open(ROOT / f'studies/g12/data/{name}.json.xz').read()) for name in ('grades', 'witness')}
+        tests = [passed for files in grades['grades'].values() for own in files.values() for passed in own['reference'].values()]
+        self.assertEqual(round(len(tests) / tests.count(False)), 8)
+        rows = [row for row in witness.shares(grades['witness']) if row[1] not in witness.catch.TESTERS]
+        for name, kind in (('all of them', 'none'), ('only tests that most of the other programs pass', 'others')):
+            self.assertIn('| {} | {:.0%} | {:.0%} |'.format(name, *witness.rates(rows, kind)), page)
+        right = [one['sha'] for one in witness.catch.bank()['task048']['programs'] if one['right']]
+        passed = [grades['witness']['task048']['deepseek-v4-flash audit'][sha]['test_digit_and_special_combined'] for sha in right]
+        self.assertIn(f'All {passed.count(False)} right programs', page)
+        self.assertNotIn(True, passed)
 
 
 if __name__ == '__main__':

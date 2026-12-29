@@ -241,6 +241,23 @@
       });
       key(root, Object.values(parts));
     },
+    agree(root) {
+      const parts = { right: ['two', 'the same, and right'], wrong: ['B', 'the same, and wrong. Nobody sees it'], differ: ['open', 'different. Somebody must look'] };
+      const tip = tips(root), svg = add(root, 'svg', { viewBox: '0 0 640 150', role: 'group', 'aria-label': 'Two functions for each of 100 rule texts' });
+      add(svg, 'text', { x: 0, y: 14 }, 'Two functions for each rule text. Of 100 texts:');
+      LAB.agree.forEach(({ who, ...row }, line) => {
+        let x = 172;
+        const y = 26 + line * 41;
+        add(svg, 'text', { x: 162, y: y + 19, 'text-anchor': 'end', class: 'strong' }, who);
+        for (const [name, [color, text]] of Object.entries(parts)) {
+          const width = row[name] * 466 / 100, count = Math.round(row[name]);
+          tip(add(svg, 'rect', { x, y, width: width - 2, height: 28, rx: Math.min(4, width / 3), class: `part ${color}` }), `${who}: ${count} of 100 are ${text}`, '-1');
+          if (width > 15) add(svg, 'text', { x: x + (width > 40 ? 9 : 7), y: y + 19, class: 'inside' }, count);
+          x += width;
+        }
+      });
+      key(root, [['both', parts.right[1]], ['b', parts.wrong[1]], ['none', parts.differ[1]]]);
+    },
     curve(root) {
       const X = 48, Y = 16, W = 575, H = 210, tip = tips(root), colors = ['s1', 's2', 's3', 's4'];
       let share = 0, running = 0;
