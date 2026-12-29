@@ -13,3 +13,6 @@ git-repository-url = "https://github.com/eren23/emergence"
 edit-url-template = "https://github.com/eren23/emergence/edit/main/site/{path}"
 additional-css = ["visuals.css"]
 additional-js = ["data.js", "visuals.js"]
+
+[output.html.redirect]
+"/how-it-works.html" = "architecture.html"

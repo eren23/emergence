@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "reason": "add the studies G12, G13 and G14, and a section about them on the site",
+ "reason": "add the example two_writers",
  "rules": "f17fbfcb488a09c7",
  "groups": {
   "lab": {
@@ -81,17 +81,17 @@
    "suppressions": 1
   },
   "examples": {
-   "files": 1,
-   "lines": 32,
-   "branches": 6,
-   "bytes": 1948,
+   "files": 2,
+   "lines": 141,
+   "branches": 47,
+   "bytes": 8693,
    "suppressions": 0
   },
   "tests [tests]": {
-   "files": 18,
-   "lines": 6545,
-   "branches": 1434,
-   "bytes": 456669,
+   "files": 19,
+   "lines": 6611,
+   "branches": 1464,
+   "bytes": 461304,
    "suppressions": 1
   },
   "tests_plane [tests]": {

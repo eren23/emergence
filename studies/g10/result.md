@@ -72,6 +72,28 @@ The words of Qwen and of DeepSeek were the most frequent word of no group in any
 
 **The open game with free mixing.** The word of Granite was the most frequent word of all four groups there too. But 3 of the 10 Granite players had another word at the end.
 
+## How much each model likes some kinds of words
+
+This comes from the word map, with no game and no memory. Each model picks one of two words, and one of them is always a made-up word.
+The table shows how often it does not pick the made-up word, at temperature 1.
+
+| Model | Common word | Rare word | Digit |
+|---|---|---|---|
+| gemma-4-31b-it | 100% | 91% | 70% |
+| gemma-3-27b-it | 93% | 83% | 36% |
+| deepseek-v4.1-flash-1214 | 92% | 77% | 37% |
+| qwen3.8-27b | 90% | 76% | 32% |
+| gpt-4o-mini | 88% | 74% | 18% |
+| gemma-4-26b-a4b-it | 84% | 82% | 28% |
+| gemma-3-4b-it | 77% | 60% | 23% |
+| granite-4.2-8b | 73% | 60% | 17% |
+| qwen3.6-35b-a3b | 73% | 60% | 40% |
+| minimax-m3 | 67% | 57% | 43% |
+| qwen3.5-9b | 59% | 54% | 41% |
+| mistral-nemo | 49% | 55% | 23% |
+
+So most models share a preference for common words. The words of the games are all made up, so this does not decide a game.
+
 ## How strong each result is
 
 A separate check read the raw replies with its own code. It found the same outcome for each of the 200 games, and the same play for each player in each round. It also looked for weak places:

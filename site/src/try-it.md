@@ -1,6 +1,6 @@
-# Try it
+# Getting started
 
-You need Python 3.12 and Git. You do not need a key or Docker. The demo costs nothing, because it uses a small stand-in for a model.
+You need Python 3.12 and Git.
 
 ```sh
 git clone https://github.com/eren23/emergence.git
@@ -10,7 +10,9 @@ python3.12 -m venv .venv
 pip install -e .
 ```
 
-Run the demo and read its report:
+## Run the demo
+
+The demo plays the [naming game](experiments.md#the-naming-game) for 10 rounds: four agents meet in pairs, and two agents score if they say the same word. Three of them start with the word A, and one always says B. A stand-in replaces the model, so the demo needs no key and no Docker.
 
 ```sh
 lab run experiments/smoke.toml --profile local --out results/demo
@@ -21,12 +23,14 @@ lab report results/demo
 naming:n4h3c1: trials=1 scored=1 format=0 budget=0 platform=0 quality=1 tokens=30 cost=unknown
 ```
 
-## What just happened
+| Part | Meaning |
+|---|---|
+| `naming:n4h3c1` | The group: 4 agents, a memory of 3 meetings, and 1 agent that always says B |
+| `scored` | The trials with a score. `format`, `budget` and `platform` count the trials that [failed](architecture.md#failures) |
+| `quality` | The mean score. A failed trial counts as 0. Here, 1 means that the group changed its word: the other three agents say B in at least two thirds of their answers in the last three rounds |
+| `cost` | In USD, if the provider sends it with each reply, as OpenRouter does |
 
-Four players played a naming game for 10 rounds. In each round, each player picks the word A or the word B, and pairs of players compare their words.
-Three players started with A. One stubborn player always said B.
-
-This command shows each round. Each letter is one player, and the stubborn one comes first:
+This command prints each round. Each letter is the word of one agent. The agent that always says B comes first:
 
 ```sh
 python -c "import json; from lab import results; print(*json.loads(results.load('results/demo')[0]['answer'])['rounds'], sep='\n')"
@@ -45,23 +49,12 @@ BBBA
 BBBA
 ```
 
-The word B spread from one player to most of the group. `quality=1` means that the group changed its word. The names `format`, `budget` and `platform` in the report count the trials that failed, by cause.
+## Check an experiment
 
-## Check a real study
-
-This plays a real study again from its saved replies, in a few seconds and with no key:
+This command plays the experiment with [stubborn agents](experiments.md#stubborn-agents) again from its saved replies, and compares the results with the published numbers. It takes a few seconds and needs no key:
 
 ```sh
 python studies/g7/reproduce.py
 ```
 
-## Use a real model
-
-You need Docker and a key of a model provider, for example [OpenRouter](https://openrouter.ai). **This costs money.** Set a spending limit on the key first.
-
-```sh
-export OPENROUTER_API_KEY=...
-lab run my-experiment.toml --profile docker --out results/my-run
-```
-
-The next pages show what is in such a file.
+For a run with a real model, see [Use a real model](your-own.md#use-a-real-model).
